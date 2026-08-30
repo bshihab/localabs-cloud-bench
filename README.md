@@ -229,6 +229,3 @@ All reports are fabricated for testing. Nothing in this repository is
 medical advice, and model outputs on these reports should not be read as
 such.
 
-## License
-
-MIT - see `LICENSE`.
