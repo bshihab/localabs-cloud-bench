@@ -1,0 +1,43 @@
+SAMPLEVIEW DIAGNOSTICS                              PATIENT REPORT
+88 Fictional Parkway, Bldg C, Plano TX 75001        CLIA 00D0000001
+========================================================================
+Patient Name:  PATEL, ANITA R.           Patient ID: SV-31-8802
+DOB/Age/Sex:   01/17/1996 / 30 / F
+Ordering Phys: PLACEHOLDER, ALEX MD      Location: Example Urgent Care
+Collected:     08/05/2026 18:22          Received: 08/05/2026 18:40
+Reported:      08/05/2026 19:35 (dipstick/micro) - culture pending
+Specimen:      Urine, clean catch midstream, random
+Clinical info: R30.0 Dysuria; R35.0 Frequency of micturition
+========================================================================
+URINALYSIS, COMPLETE WITH MICROSCOPY
+
+MACROSCOPIC / CHEMICAL
+Test                     Result        Flag   Units    Reference
+Color                    Yellow                        Yellow
+Appearance               Cloudy        A               Clear
+Specific Gravity         1.020                         1.005-1.030
+pH                       6.0                           5.0-7.5
+Protein                  Trace         A      mg/dL    Negative
+Glucose                  Negative                      Negative
+Ketones                  Negative                      Negative
+Blood                    Negative                      Negative
+Bilirubin                Negative                      Negative
+Urobilinogen             0.2                  mg/dL    0.2-1.0
+Nitrite                  Positive      A               Negative
+Leukocyte Esterase       2+            A               Negative
+
+MICROSCOPIC
+WBC                      25-50         H      /hpf     0-5
+RBC                      0-2                  /hpf     0-2
+Bacteria                 Many          A      /hpf     None seen
+Squamous Epithelial      Few                  /lpf     Few
+Casts                    None seen            /lpf     None seen
+Crystals                 None seen            /hpf     None seen
+Mucus                    Present                       
+
+Comment: Urine culture reflexed based on positive nitrite / leukocyte
+esterase. Culture and sensitivity results will be reported under separate
+accession SV-31-8802-C in 24-72 hours.  A = Abnormal  H = High
+Current Medications (per requisition): None listed
+========================================================================
+Reviewed by: D. Placeholder, MLT       Lab Director: R. Sampleton, MD

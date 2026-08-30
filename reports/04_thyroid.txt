@@ -1,0 +1,32 @@
+BLUEBONNET MEDICAL LABORATORY (FICTIONAL)
+201 Sample Street, Austin TX 78700   CLIA# 00D0000003   (555) 010-0400
+------------------------------------------------------------------------
+NAME: NGUYEN, LINH T.        DOB: 05/09/1991   AGE: 35   SEX: F
+PATIENT ID: BB-551-2026      ACCESSION: T26-04455
+ORDERED BY: PLACEHOLDER, SAM, NP     CLINIC: Example Family Health
+COLLECTED: 06/17/2026 09:05   RECEIVED: 06/17/2026 12:40   REPORTED: 06/18/2026 08:20
+SPECIMEN: Serum   FASTING: N/A
+CLINICAL INFO / DX: R53.83 Other fatigue; E03.9 Hypothyroidism, unspecified (rule out)
+------------------------------------------------------------------------
+THYROID PANEL, COMPREHENSIVE
+
+TEST                            RESULT    FLAG   UNITS     REF RANGE
+TSH                             7.840     H      uIU/mL    0.450-4.500
+T4, Free (Direct)               0.92             ng/dL     0.82-1.77
+T3, Free                        2.9              pg/mL     2.0-4.4
+T3, Total                       118              ng/dL     71-180
+Thyroid Peroxidase (TPO) Ab     212       H      IU/mL     0-34
+Thyroglobulin Antibody          <1.0             IU/mL     0.0-0.9
+Reverse T3                      19               ng/dL     9.2-24.1
+
+COMMENTS:
+- TSH reference range applies to non-pregnant adults. Values in the first
+  trimester of pregnancy use a different range.
+- Thyroglobulin antibody result "<1.0" indicates below the detection limit.
+- Results may be affected by biotin supplements taken within 72 hours of
+  collection. No biotin use was reported on the requisition.
+
+CURRENT MEDICATIONS (per requisition): None listed
+------------------------------------------------------------------------
+Performed at Bluebonnet Medical Laboratory, Austin TX
+Lab Director: R. Sampleton, MD                             Page 1 of 1

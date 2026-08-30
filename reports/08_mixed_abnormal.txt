@@ -1,0 +1,57 @@
+[Page 1 of 2]
+BLUEBONNET MEDICAL LABORATORY (FICTIONAL)
+201 Sample Street, Austin TX 78700   CLIA# 00D0000003   (555) 010-0400
+------------------------------------------------------------------------
+NAME: WILLIAMS, EVELYN M.       DOB: 06/25/1951   AGE: 75   SEX: F
+PATIENT ID: BB-118-2026         ACCESSION: M26-09071
+ORDERED BY: PLACEHOLDER, SAM, NP     LOCATION: Example Cardiology Associates
+COLLECTED: 05/02/2026 13:10   RECEIVED: 05/02/2026 14:05   REPORTED: 05/02/2026 15:41
+SPECIMENS: Whole blood EDTA (CBC, BNP); Serum SST (chemistry)   FASTING: No
+DX ON ORDER: I50.9 Heart failure, unspecified; N18.3 Chronic kidney disease,
+             stage 3 (moderate); E11.9 Type 2 diabetes mellitus w/o complications
+------------------------------------------------------------------------
+BASIC METABOLIC PANEL + MAGNESIUM
+
+TEST                      RESULT    FLAG   UNITS            REF RANGE
+Sodium                    131       L      mmol/L           134-144
+Potassium                 5.4       H      mmol/L           3.5-5.2
+Chloride                  97               mmol/L           96-106
+Carbon Dioxide, Total     21               mmol/L           20-29
+BUN                       34        H      mg/dL            8-27
+Creatinine                1.62      H      mg/dL            0.57-1.00
+eGFR                      33        L      mL/min/1.73m2    >59
+Glucose                   142       H      mg/dL            70-99
+Calcium                   8.5       L      mg/dL            8.6-10.2
+Magnesium                 1.5       L      mg/dL            1.6-2.3
+
+CARDIAC MARKER
+BNP (B-type Natriuretic Peptide)   412    H    pg/mL         0-100
+
+[Page 2 of 2]
+COMPLETE BLOOD COUNT (no differential)
+
+TEST                      RESULT    FLAG   UNITS       REF RANGE
+WBC                       11.8      H      10*3/uL     3.4-10.8
+RBC                       3.61      L      10*6/uL     3.77-5.28
+Hemoglobin                10.2      L      g/dL        11.1-15.9
+Hematocrit                31.5      L      %           34.0-46.6
+MCV                       91               fL          79-97
+Platelets                 132       L      10*3/uL     150-450
+
+COMMENTS:
+- Potassium 5.4 mmol/L is above range but below the laboratory critical
+  threshold (>6.0 mmol/L). No critical call required.
+- Non-critical abnormal results faxed to ordering provider 05/02/2026 15:41.
+- eGFR calculated using CKD-EPI 2021 (race-free).
+- Specimen slightly hemolyzed; potassium may be mildly affected. Recollect if
+  clinically indicated.
+
+CURRENT MEDICATIONS (per medication reconciliation on requisition):
+  LISINOPRIL 20 MG TABLET - 1 tab daily
+  FUROSEMIDE 40 MG TABLET - 1 tab every morning
+  METFORMIN HCL 1000 MG TABLET - 1 tab twice daily with meals
+  POTASSIUM CHLORIDE ER 20 MEQ TABLET - 1 tab daily
+  ASPIRIN 81 MG TABLET, DELAYED RELEASE - 1 tab daily
+------------------------------------------------------------------------
+Performed at Bluebonnet Medical Laboratory, Austin TX
+Lab Director: R. Sampleton, MD      Flags: H = High  L = Low      FINAL

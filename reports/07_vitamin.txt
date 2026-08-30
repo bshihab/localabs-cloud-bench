@@ -1,0 +1,36 @@
+                     NORTHSTAR CLINICAL LABS (FICTIONAL)
+            4410 Example Blvd | Fort Worth, TX 76100 | CLIA 00D0000002
+------------------------------------------------------------------------
+PATIENT   OKAFOR, CHIDI E.                      SEX  M      AGE  37
+DOB       12/03/1988                            MRN  NS-2026-01942
+PROVIDER  Dr. J. Placeholder (Family Medicine)   NPI  0000000001
+COLLECTED 02/09/2026 08:10   FASTING: Yes   RECEIVED 02/09/2026 12:05
+REPORTED  02/10/2026 09:44   SPECIMEN  Serum SST; Plasma (trace-metal free) for zinc
+DX ON ORDER: R53.83 Fatigue; Z13.21 Screening for nutritional disorder
+------------------------------------------------------------------------
+VITAMIN AND NUTRITIONAL PANEL
+
+Analyte                         Result    Flag   Units     Reference Range
+Vitamin D, 25-Hydroxy           17.2      L      ng/mL     30.0-100.0
+Vitamin B12                     246              pg/mL     232-1245
+Folate (Folic Acid), Serum      9.8              ng/mL     >3.0
+Ferritin                        38               ng/mL     30-400
+Iron                            72               ug/dL     38-169
+Iron Binding Capacity (TIBC)    342              ug/dL     250-450
+Iron Saturation (calc)          21               %         15-55
+Magnesium                       1.9              mg/dL     1.6-2.3
+Zinc, Plasma                    62        L      ug/dL     70-120
+Vitamin B6 (Pyridoxal 5-P)      8.4              ug/L      5.3-46.7
+
+Laboratory notes:
+  Vitamin D, 25-OH:  <20 ng/mL deficiency; 20-29 insufficiency; 30-100 sufficiency;
+                     >100 possible toxicity (Endocrine Society guidance).
+  Vitamin B12 values of 200-300 pg/mL are considered borderline; some
+  laboratories recommend methylmalonic acid (MMA) to clarify.
+  Zinc: hemolysis or non-trace-metal-free tubes may falsely alter results.
+  Sample integrity: no hemolysis noted.
+
+Current Medications (per requisition): None listed
+------------------------------------------------------------------------
+Performed at Northstar Clinical Labs, Fort Worth TX. Director: R. Sampleton MD
+Page 1 of 1                                            FINAL REPORT

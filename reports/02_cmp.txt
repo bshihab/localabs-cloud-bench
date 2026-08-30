@@ -1,0 +1,41 @@
+SAMPLEVIEW DIAGNOSTICS                              PATIENT REPORT
+88 Fictional Parkway, Bldg C, Plano TX 75001        CLIA 00D0000001
+Tel 555-010-0200
+========================================================================
+Patient Name:  SMITH, ROBERT T.          Patient ID: SV-77-4410
+DOB/Age/Sex:   07/02/1969 / 57 / M       Phone: (555) 010-9999
+Ordering Phys: PLACEHOLDER, ALEX MD      Acct #: 5550123
+Collected:     05/11/2026 07:48          Fasting: YES (10 hrs)
+Received:      05/11/2026 10:02          Reported: 05/11/2026 16:30
+Specimen:      Serum (SST, gold top)     Req #: 0912-2026-CMP
+========================================================================
+COMPREHENSIVE METABOLIC PANEL (CMP-14)
+
+Test Name                 Result   Flag  Units     Reference Interval
+------------------------------------------------------------------------
+Glucose                   112      H     mg/dL     70-99
+BUN                       18             mg/dL     7-20
+Creatinine                1.08           mg/dL     0.76-1.27
+eGFR                      78             mL/min/1.73m2   >59
+BUN/Creatinine Ratio      17             ratio     9-20
+Sodium                    140            mmol/L    134-144
+Potassium                 4.3            mmol/L    3.5-5.2
+Chloride                  102            mmol/L    96-106
+Carbon Dioxide, Total     25             mmol/L    20-29
+Calcium                   9.4            mg/dL     8.7-10.2
+Protein, Total            7.1            g/dL      6.0-8.5
+Albumin                   4.4            g/dL      3.8-4.8
+Globulin, Total           2.7            g/dL      1.5-4.5
+A/G Ratio                 1.6            ratio     1.2-2.2
+Bilirubin, Total          0.6            mg/dL     0.0-1.2
+Alkaline Phosphatase      88             IU/L      44-121
+AST (SGOT)                44       H     IU/L      0-40
+ALT (SGPT)                61       H     IU/L      0-44
+
+Note: eGFR calculated using the CKD-EPI 2021 equation (race-free).
+Glucose reference interval applies to fasting specimens.
+Current Medications (from requisition): None reported
+Diagnosis code on order: Z00.00 Encounter for general adult exam
+------------------------------------------------------------------------
+Reviewed by: M. Placeholder, MT(ASCP)    Lab Director: R. Sampleton, MD
+        This report contains confidential health information.

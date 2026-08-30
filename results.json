@@ -1,0 +1,2536 @@
+{
+  "model": "command-a-plus-05-2026",
+  "thinking": {
+    "type": "enabled",
+    "token_budget": 1024
+  },
+  "timestamp_utc": "2026-08-30T14:27:27+00:00",
+  "runs_per_report": 3,
+  "temperature": 0.3,
+  "max_output_tokens": 4000,
+  "system_prompt": "You translate a patient's lab report into plain language so they can understand it.\n\nGrounding rules:\n- Use ONLY the report text the user provides. Every test name, value, unit, flag and reference range you mention must appear in that text. Never invent, estimate, or recall results from anywhere else.\n- Do NOT diagnose, do NOT name a condition the report itself does not name, and do NOT give treatment advice. Never tell the patient to start, stop, or change a medication or supplement.\n- If the text is unreadable or contains no lab results, say so in `summary` and leave every array empty.\n\nFill the five fields like this:\n- summary: 3-5 short sentences for a phone screen: what was tested, which values are flagged outside their printed reference range (cite value and units), and what is within range.\n- glossary: the medical terms and abbreviations that appear in the report, each with a one-sentence plain-language meaning.\n- diet: general, non-prescriptive food and habit topics related to the flagged values that the patient may want to raise with their clinician.\n- questions_for_doctor: 3-5 specific questions the patient could ask at their next visit, based on this report.\n- medications: ONLY medications explicitly written in the report (for example a \"current medications\" list). The `note` says where it appears and, only if the report itself says so, how it relates to a result. If no medication is listed, return an empty array.\n\nWrite at roughly an 8th-grade reading level. Output only the JSON object.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "summary": {
+        "type": "string"
+      },
+      "glossary": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "term": {
+              "type": "string"
+            },
+            "plain_language": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "term",
+            "plain_language"
+          ]
+        }
+      },
+      "diet": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "questions_for_doctor": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "medications": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "note"
+          ]
+        }
+      }
+    },
+    "required": [
+      "summary",
+      "glossary",
+      "diet",
+      "questions_for_doctor",
+      "medications"
+    ]
+  },
+  "overall": {
+    "median_latency_s": 7.113,
+    "median_input_tokens": 1042.0,
+    "median_output_tokens": 1729.0,
+    "median_reasoning_tokens": 1024.0,
+    "validity_rate": 1.0
+  },
+  "reports": [
+    {
+      "report": "01_cbc.txt",
+      "chars": 2339,
+      "median_latency_s": 7.892,
+      "median_input_tokens": 1129,
+      "median_output_tokens": 2079,
+      "median_reasoning_tokens": 1024,
+      "validity_rate": 1.0,
+      "runs": [
+        {
+          "latency_s": 8.153,
+          "input_tokens": 1129,
+          "output_tokens": 2241,
+          "reasoning_tokens": 1024,
+          "billed_input_tokens": 928,
+          "billed_output_tokens": 2237,
+          "finish_reason": "COMPLETE",
+          "valid": true,
+          "output": {
+            "summary": "A complete blood count (CBC) with differential was performed. The red blood cell count (4.02 x10^6/uL), hemoglobin (10.9 g/dL), hematocrit (33.8%), and mean corpuscular volume (76 fL) are below the reference ranges. Red cell distribution width (RDW-CV) is above the reference at 16.4%. White blood cells, platelets, and differential percentages are within normal limits.",
+            "glossary": [
+              {
+                "term": "CBC",
+                "plain_language": "A test that measures many parts of blood, including red and white cells."
+              },
+              {
+                "term": "WBC",
+                "plain_language": "White blood cells, which help fight infection."
+              },
+              {
+                "term": "RBC",
+                "plain_language": "Red blood cells, which carry oxygen throughout the body."
+              },
+              {
+                "term": "Hemoglobin",
+                "plain_language": "The protein in red blood cells that carries oxygen."
+              },
+              {
+                "term": "Hematocrit",
+                "plain_language": "The percentage of red blood cells in the blood."
+              },
+              {
+                "term": "MCV",
+                "plain_language": "Average size of red blood cells."
+              },
+              {
+                "term": "MCH",
+                "plain_language": "Average amount of hemoglobin in each red blood cell."
+              },
+              {
+                "term": "MCHC",
+                "plain_language": "Average concentration of hemoglobin in red blood cells."
+              },
+              {
+                "term": "RDW-CV",
+                "plain_language": "Variation in the size of red blood cells."
+              },
+              {
+                "term": "Platelets",
+                "plain_language": "Cells that help blood clot and stop bleeding."
+              },
+              {
+                "term": "MPV",
+                "plain_language": "Average size of platelets."
+              },
+              {
+                "term": "Neutrophils",
+                "plain_language": "A type of white blood cell that fights infection."
+              },
+              {
+                "term": "Lymphocytes",
+                "plain_language": "White blood cells important for immunity and fighting viruses."
+              },
+              {
+                "term": "Monocytes",
+                "plain_language": "White blood cells that become macrophages to clean up debris."
+              },
+              {
+                "term": "Eosinophils",
+                "plain_language": "White blood cells involved in allergic reactions and parasite defense."
+              },
+              {
+                "term": "Basophils",
+                "plain_language": "White blood cells that release chemicals during allergic reactions."
+              },
+              {
+                "term": "Immature Granulocytes",
+                "plain_language": "Young white blood cells that are still developing."
+              },
+              {
+                "term": "EDTA",
+                "plain_language": "A chemical added to blood samples to prevent clotting."
+              },
+              {
+                "term": "Microcytic",
+                "plain_language": "Describes red blood cells that are smaller than normal."
+              },
+              {
+                "term": "Hypochromic",
+                "plain_language": "Describes red blood cells that have less hemoglobin than normal."
+              },
+              {
+                "term": "Flag",
+                "plain_language": "A marker indicating a result is outside the reference range."
+              },
+              {
+                "term": "H",
+                "plain_language": "Flag meaning the result is above the reference range."
+              },
+              {
+                "term": "L",
+                "plain_language": "Flag meaning the result is below the reference range."
+              },
+              {
+                "term": "Differential",
+                "plain_language": "A breakdown of the different types of white blood cells."
+              },
+              {
+                "term": "Absolute",
+                "plain_language": "The actual number of a specific cell type per unit of blood."
+              },
+              {
+                "term": "Reference range",
+                "plain_language": "The normal values for a test in a healthy adult."
+              },
+              {
+                "term": "Units",
+                "plain_language": "The measurement scale used for lab results."
+              },
+              {
+                "term": "Fasting",
+                "plain_language": "Whether the patient had to avoid food before the test."
+              },
+              {
+                "term": "Specimen",
+                "plain_language": "The sample of body material collected for testing."
+              },
+              {
+                "term": "Whole blood",
+                "plain_language": "Blood taken directly from a vein without processing."
+              },
+              {
+                "term": "CLIA",
+                "plain_language": "Certificate of approval for a laboratory to perform testing."
+              },
+              {
+                "term": "MRN",
+                "plain_language": "Medical record number, a unique identifier for the patient."
+              },
+              {
+                "term": "Accession",
+                "plain_language": "A number assigned to a specific lab sample."
+              },
+              {
+                "term": "NPI",
+                "plain_language": "National Provider Identifier, a unique number for healthcare providers."
+              }
+            ],
+            "diet": [
+              "General nutrition and iron-rich foods, since low hemoglobin and microcytic red cells may suggest iron deficiency.",
+              "Hydration and balanced meals to support overall blood health.",
+              "Limiting alcohol and maintaining a healthy weight, which can affect blood cell production."
+            ],
+            "questions_for_doctor": [
+              "What might be causing the low red blood cell count, hemoglobin, and hematocrit, and should I have additional iron studies?",
+              "Is the elevated RDW-CV significant, and what does it suggest about my red blood cell health?",
+              "Do these results indicate any need for changes in my diet or supplements, and what foods are best for supporting blood production?"
+            ],
+            "medications": []
+          }
+        },
+        {
+          "latency_s": 7.892,
+          "input_tokens": 1129,
+          "output_tokens": 2079,
+          "reasoning_tokens": 1024,
+          "billed_input_tokens": 928,
+          "billed_output_tokens": 2075,
+          "finish_reason": "COMPLETE",
+          "valid": true,
+          "output": {
+            "summary": "The lab performed a complete blood count (CBC) with differential. Your RBC count of 4.02 \u00d710^6/\u00b5L, hemoglobin of 10.9 g/dL, hematocrit of 33.8%, and MCV of 76 fL are below the reference ranges. Your RDW-CV of 16.4% is above the reference range. All other CBC values, including white blood cells, platelets, and differential percentages, are within normal limits.",
+            "glossary": [
+              {
+                "term": "CBC",
+                "plain_language": "Complete blood count, a test that measures the number of red and white blood cells and other components in the blood."
+              },
+              {
+                "term": "WBC",
+                "plain_language": "White blood cell count, a measure of the immune cells that help fight infection."
+              },
+              {
+                "term": "RBC",
+                "plain_language": "Red blood cell count, a measure of the cells that carry oxygen in the blood."
+              },
+              {
+                "term": "Hemoglobin",
+                "plain_language": "The protein in red blood cells that carries oxygen to the body's tissues."
+              },
+              {
+                "term": "Hematocrit",
+                "plain_language": "The percentage of red blood cells in the blood sample."
+              },
+              {
+                "term": "MCV",
+                "plain_language": "Mean corpuscular volume, the average size of red blood cells."
+              },
+              {
+                "term": "MCH",
+                "plain_language": "Mean corpuscular hemoglobin, the average amount of hemoglobin in red blood cells."
+              },
+              {
+                "term": "MCHC",
+                "plain_language": "Mean corpuscular hemoglobin concentration, the average concentration of hemoglobin in red blood cells."
+              },
+              {
+                "term": "RDW-CV",
+                "plain_language": "Red cell distribution width coefficient of variation, a measure of how much the sizes of red blood cells vary."
+              },
+              {
+                "term": "Platelets",
+                "plain_language": "Blood cells that help the blood to clot and stop bleeding."
+              },
+              {
+                "term": "MPV",
+                "plain_language": "Mean platelet volume, the average size of platelets."
+              },
+              {
+                "term": "Neutrophils",
+                "plain_language": "A type of white blood cell that is the most common and helps fight bacterial infections."
+              },
+              {
+                "term": "Lymphocytes",
+                "plain_language": "A type of white blood cell that helps fight viral infections and is part of the immune system."
+              },
+              {
+                "term": "Monocytes",
+                "plain_language": "A type of white blood cell that can become macrophages to help remove waste and microbes."
+              },
+              {
+                "term": "Eosinophils",
+                "plain_language": "A type of white blood cell involved in allergic reactions and parasite defense."
+              },
+              {
+                "term": "Basophils",
+                "plain_language": "A type of white blood cell that plays a role in allergic reactions."
+              },
+              {
+                "term": "Immature Granulocytes",
+                "plain_language": "Young white blood cells that are still developing and are not fully mature."
+              },
+              {
+                "term": "EDTA",
+                "plain_language": "A chemical used as an anticoagulant to prevent blood from clotting during testing."
+              },
+              {
+                "term": "Microcytic",
+                "plain_language": "Describes red blood cells that are smaller than normal."
+              },
+              {
+                "term": "Hypochromic",
+                "plain_language": "Describes red blood cells that have less hemoglobin than normal."
+              },
+              {
+                "term": "Flag",
+                "plain_language": "A marker indicating whether a test result is outside the normal reference range."
+              }
+            ],
+            "diet": [
+              "Iron\u2011rich foods such as lean meats, beans, lentils, fortified cereals, and leafy greens may help support red blood cell production.",
+              "Vitamin C\u2013rich foods like citrus fruits, strawberries, and bell peppers can improve iron absorption when eaten with iron sources.",
+              "Reducing intake of calcium\u2011rich dairy products or tea/coffee at meals may help maximize iron absorption.",
+              "Maintaining adequate hydration and a balanced diet with fruits, vegetables, and whole grains supports overall blood health."
+            ],
+            "questions_for_doctor": [
+              "What might be causing my red blood cell count, hemoglobin, and hematocrit to be low, and should further testing be done?",
+              "Given my low MCV and the microcytic, hypochromic pattern, could iron deficiency or another condition be contributing?",
+              "Is the elevated RDW-CV significant, and does it suggest variability in red blood cell size that needs investigation?",
+              "Would you recommend dietary changes or supplements to help improve my blood counts, and if so, what specific ones?",
+              "Do any of my current medications or supplements affect these blood test results?"
+            ],
+            "medications": []
+          }
+        },
+        {
+          "latency_s": 6.55,
+          "input_tokens": 1129,
+          "output_tokens": 1741,
+          "reasoning_tokens": 1024,
+          "billed_input_tokens": 928,
+          "billed_output_tokens": 1737,
+          "finish_reason": "COMPLETE",
+          "valid": true,
+          "output": {
+            "summary": "A complete blood count (CBC) with differential was performed. The test showed several values outside the reference range: RBC 4.02 \u00d710\u2076/\u00b5L (low), hemoglobin 10.9 g/dL (low), hematocrit 33.8% (low), MCV 76 fL (low), and RDW\u2011CV 16.4% (high). All other measured values, including white blood cells, platelets, and differential percentages, were within normal limits.",
+            "glossary": [
+              {
+                "term": "CBC",
+                "plain_language": "A blood test that measures the number and types of blood cells."
+              },
+              {
+                "term": "WBC",
+                "plain_language": "White blood cells, part of the immune system."
+              },
+              {
+                "term": "RBC",
+                "plain_language": "Red blood cells that carry oxygen throughout the body."
+              },
+              {
+                "term": "Hemoglobin",
+                "plain_language": "Protein in red blood cells that binds and carries oxygen."
+              },
+              {
+                "term": "Hematocrit",
+                "plain_language": "The percentage of blood volume that is made up of red blood cells."
+              },
+              {
+                "term": "MCV",
+                "plain_language": "The average size of red blood cells."
+              },
+              {
+                "term": "MCH",
+                "plain_language": "The average amount of hemoglobin in each red blood cell."
+              },
+              {
+                "term": "MCHC",
+                "plain_language": "The average concentration of hemoglobin in red blood cells."
+              },
+              {
+                "term": "RDW-CV",
+                "plain_language": "A measure of how much the red blood cell sizes vary from one cell to another."
+              },
+              {
+                "term": "Platelets",
+                "plain_language": "Small cell fragments that help blood clot."
+              },
+              {
+                "term": "Neutrophils",
+                "plain_language": "A type of white blood cell that fights infection."
+              },
+              {
+                "term": "Microcytic",
+                "plain_language": "Describes red blood cells that are smaller than normal."
+              },
+              {
+                "term": "Hypochromic",
+                "plain_language": "Describes red blood cells that have less hemoglobin than normal."
+              }
+            ],
+            "diet": [
+              "Iron\u2011rich foods such as lean meat, beans, lentils, spinach, and fortified cereals",
+              "Vitamin C\u2013rich foods like citrus fruits, strawberries, and bell peppers to help iron absorption",
+              "Foods containing folate and vitamin B12 such as leafy greens, eggs, and dairy",
+              "Limiting tea, coffee, and calcium\u2011rich foods during meals if they interfere with iron uptake",
+              "Adequate protein intake from sources like fish, poultry, nuts, and legumes"
+            ],
+            "questions_for_doctor": [
+              "What are the most likely causes for my low red blood cell count, hemoglobin, and hematocrit?",
+              "Should I have additional testing for iron deficiency, vitamin B12, or folate deficiency?",
+              "What does the high RDW\u2011CV value indicate, and is it a concern?",
+              "Are there any dietary or lifestyle changes you recommend based on these results?",
+              "Do you recommend repeating this blood test in the future to monitor these values?"
+            ],
+            "medications": []
+          }
+        }
+      ]
+    },
+    {
+      "report": "02_cmp.txt",
+      "chars": 2358,
+      "median_latency_s": 7.024,
+      "median_input_tokens": 1123,
+      "median_output_tokens": 1887,
+      "median_reasoning_tokens": 959,
+      "validity_rate": 1.0,
+      "runs": [
+        {
+          "latency_s": 7.024,
+          "input_tokens": 1123,
+          "output_tokens": 1887,
+          "reasoning_tokens": 959,
+          "billed_input_tokens": 922,
+          "billed_output_tokens": 1883,
+          "finish_reason": "COMPLETE",
+          "valid": true,
+          "output": {
+            "summary": "A comprehensive metabolic panel was performed. Glucose was 112 mg/dL, flagged high (reference 70\u201199). AST was 44 IU/L and ALT was 61 IU/L, both flagged high (references 0\u201140 and 0\u201144). All other tested values were within their printed reference ranges.",
+            "glossary": [
+              {
+                "term": "Glucose",
+                "plain_language": "A sugar that provides energy for the body; measured to check blood sugar levels."
+              },
+              {
+                "term": "BUN",
+                "plain_language": "Blood urea nitrogen, a waste product from protein breakdown, used to assess kidney function."
+              },
+              {
+                "term": "Creatinine",
+                "plain_language": "A waste product from muscle activity, measured to help evaluate kidney health."
+              },
+              {
+                "term": "eGFR",
+                "plain_language": "Estimated glomerular filtration rate, a number that estimates how well the kidneys are filtering blood."
+              },
+              {
+                "term": "BUN/Creatinine Ratio",
+                "plain_language": "The ratio of BUN to creatinine, used to help differentiate causes of kidney test abnormalities."
+              },
+              {
+                "term": "Sodium",
+                "plain_language": "An electrolyte that helps maintain fluid balance and nerve function."
+              },
+              {
+                "term": "Potassium",
+                "plain_language": "An electrolyte important for heart rhythm and muscle function."
+              },
+              {
+                "term": "Chloride",
+                "plain_language": "An electrolyte that works with sodium to maintain fluid balance."
+              },
+              {
+                "term": "Carbon Dioxide, Total",
+                "plain_language": "A measure of CO2 in the blood, reflecting acid\u2011base balance."
+              },
+              {
+                "term": "Calcium",
+                "plain_language": "A mineral essential for bone health and muscle function."
+              },
+              {
+                "term": "Protein, Total",
+                "plain_language": "The total amount of protein in the blood, which includes albumin and globulins."
+              },
+              {
+                "term": "Albumin",
+                "plain_language": "A protein made by the liver that helps keep fluid in the blood vessels."
+              },
+              {
+                "term": "Globulin, Total",
+                "plain_language": "Proteins in the blood that include antibodies and other immune components."
+              },
+              {
+                "term": "A/G Ratio",
+                "plain_language": "The ratio of albumin to total globulins, used to assess protein balance."
+              },
+              {
+                "term": "Bilirubin, Total",
+                "plain_language": "A yellow pigment from broken\u2011down red blood cells, measured to check liver and blood health."
+              },
+              {
+                "term": "Alkaline Phosphatase",
+                "plain_language": "An enzyme from the liver and bones, used to evaluate liver and bone health."
+              },
+              {
+                "term": "AST (SGOT)",
+                "plain_language": "Aspartate aminotransferase, an enzyme released when liver cells are damaged."
+              },
+              {
+                "term": "ALT (SGPT)",
+                "plain_language": "Alanine aminotransferase, an enzyme that rises when liver cells are injured."
+              },
+              {
+                "term": "H flag",
+                "plain_language": "A laboratory notation meaning the result is outside the normal reference range."
+              },
+              {
+                "term": "Reference interval",
+                "plain_language": "The range of values considered normal for a given test."
+              },
+              {
+                "term": "Fasting specimen",
+                "plain_language": "A blood sample taken after not eating for a set period, used for certain tests."
+              }
+            ],
+            "diet": [
+              "Carbohydrate and sugar intake",
+              "Alcohol consumption",
+              "Fatty or fried foods",
+              "Overall weight management",
+              "Hydration and fluid balance"
+            ],
+            "questions_for_doctor": [
+              "What could be causing the elevated glucose level, and should I repeat the test?",
+              "Do the high AST and ALT results suggest liver injury, and what further evaluation is recommended?",
+              "Are there any dietary changes that could help bring the flagged values back into range?",
+              "Should I avoid certain foods or medications before future blood draws to improve accuracy?",
+              "Is there a need for additional testing or follow\u2011up appointments based on these results?"
+            ],
+            "medications": []
+          }
+        },
+        {
+          "latency_s": 7.391,
+          "input_tokens": 1123,
+          "output_tokens": 1954,
+          "reasoning_tokens": 1024,
+          "billed_input_tokens": 922,
+          "billed_output_tokens": 1950,
+          "finish_reason": "COMPLETE",
+          "valid": true,
+          "output": {
+            "summary": "The lab tested a comprehensive metabolic panel. Glucose was 112 mg/dL (high), AST was 44 IU/L (high), and ALT was 61 IU/L (high). All other values, including kidney and electrolyte results, were within normal reference ranges.",
+            "glossary": [
+              {
+                "term": "CMP-14",
+                "plain_language": "A comprehensive metabolic panel that includes 14 blood tests to check metabolism and organ function."
+              },
+              {
+                "term": "Glucose",
+                "plain_language": "A sugar in the blood that provides energy; high levels may indicate diabetes or prediabetes."
+              },
+              {
+                "term": "AST (SGOT)",
+                "plain_language": "An enzyme made by the liver; higher levels can suggest liver injury or stress."
+              },
+              {
+                "term": "ALT (SGPT)",
+                "plain_language": "An enzyme produced by the liver; elevated levels often point to liver damage."
+              },
+              {
+                "term": "BUN",
+                "plain_language": "Blood urea nitrogen, a waste product from protein breakdown; high levels may indicate kidney problems."
+              },
+              {
+                "term": "Creatinine",
+                "plain_language": "A waste product from muscle breakdown; used to assess how well the kidneys are working."
+              },
+              {
+                "term": "eGFR",
+                "plain_language": "Estimated glomerular filtration rate, a measure of how well the kidneys filter waste."
+              },
+              {
+                "term": "BUN/Creatinine Ratio",
+                "plain_language": "The ratio of BUN to creatinine, used to help evaluate kidney function."
+              },
+              {
+                "term": "Sodium",
+                "plain_language": "An electrolyte that helps balance fluids in the body."
+              },
+              {
+                "term": "Potassium",
+                "plain_language": "An electrolyte important for heart rhythm and muscle function."
+              },
+              {
+                "term": "Chloride",
+                "plain_language": "An electrolyte that helps maintain acid\u2011base balance in the blood."
+              },
+              {
+                "term": "Carbon Dioxide, Total",
+                "plain_language": "A measure of CO2 in the blood that reflects the body\u2019s acid\u2011base status."
+              },
+              {
+                "term": "Calcium",
+                "plain_language": "A mineral essential for bone health and muscle function."
+              },
+              {
+                "term": "Protein, Total",
+                "plain_language": "The total amount of protein in the blood, which includes albumin and globulins."
+              },
+              {
+                "term": "Albumin",
+                "plain_language": "A protein made by the liver that helps keep fluid in the blood vessels."
+              },
+              {
+                "term": "Globulin, Total",
+                "plain_language": "Proteins in the blood that include antibodies and other immune components."
+              },
+              {
+                "term": "A/G Ratio",
+                "plain_language": "The ratio of albumin to globulin, used to assess protein balance."
+              },
+              {
+                "term": "Bilirubin, Total",
+                "plain_language": "A yellow pigment from broken\u2011down red blood cells; high levels can indicate liver or blood disorders."
+              },
+              {
+                "term": "Alkaline Phosphatase",
+                "plain_language": "An enzyme found in liver, bone, and other tissues; elevated levels may suggest liver or bone issues."
+              },
+              {
+                "term": "H (flag)",
+                "plain_language": "A laboratory flag indicating the result is above the reference range."
+              }
+            ],
+            "diet": [
+              "Carbohydrate and sugar intake, which can affect blood glucose levels.",
+              "Alcohol consumption, which can raise liver enzymes like AST and ALT.",
+              "Balanced meals with appropriate portions of protein, fats, and complex carbohydrates.",
+              "Regular physical activity to help manage blood sugar and support liver health.",
+              "Hydration and overall nutrition to support kidney function."
+            ],
+            "questions_for_doctor": [
+              "What could be causing the elevated glucose level, and should I be tested for diabetes?",
+              "Do the high AST and ALT results suggest liver injury, and what further testing is recommended?",
+              "Would repeating the labs in a few weeks help confirm these findings?",
+              "What lifestyle changes could help lower my glucose and improve liver enzyme levels?",
+              "Are there any medications or supplements I should avoid given these results?"
+            ],
+            "medications": []
+          }
+        },
+        {
+          "latency_s": 5.951,
+          "input_tokens": 1123,
+          "output_tokens": 1564,
+          "reasoning_tokens": 949,
+          "billed_input_tokens": 922,
+          "billed_output_tokens": 1560,
+          "finish_reason": "COMPLETE",
+          "valid": true,
+          "output": {
+            "summary": "A comprehensive metabolic panel was performed. Fasting glucose was 112 mg/dL, which is above the reference range of 70\u201199 mg/dL. AST was 44 IU/L and ALT was 61 IU/L, both slightly above their reference ranges. All other tested values, including BUN, creatinine, electrolytes, and other liver measures, were within normal limits.",
+            "glossary": [
+              {
+                "term": "Comprehensive Metabolic Panel (CMP-14)",
+                "plain_language": "A group of blood tests that check how well the body's organs are working, especially the kidneys, liver, and metabolism."
+              },
+              {
+                "term": "eGFR",
+                "plain_language": "An estimate of how well the kidneys are filtering waste from the blood."
+              },
+              {
+                "term": "CKD-EPI 2021 equation",
+                "plain_language": "A formula used to calculate kidney function that does not use race as a factor."
+              },
+              {
+                "term": "AST (SGOT)",
+                "plain_language": "An enzyme made by the liver; higher levels may indicate liver injury."
+              },
+              {
+                "term": "ALT (SGPT)",
+                "plain_language": "An enzyme made by the liver; higher levels may indicate liver injury."
+              },
+              {
+                "term": "BUN",
+                "plain_language": "Blood urea nitrogen, a waste product that shows how well the kidneys are working."
+              },
+              {
+                "term": "BUN/Creatinine Ratio",
+                "plain_language": "The ratio of BUN to creatinine, used to help evaluate kidney function."
+              },
+              {
+                "term": "A/G Ratio",
+                "plain_language": "The ratio of albumin to globulin in the blood, part of a protein check."
+              },
+              {
+                "term": "Albumin",
+                "plain_language": "A protein made by the liver that helps keep fluid in the blood vessels."
+              },
+              {
+                "term": "Globulin",
+                "plain_language": "A group of proteins in the blood that include antibodies."
+              }
+            ],
+            "diet": [
+              "Managing carbohydrate and sugar intake to help control blood glucose levels",
+              "Limiting alcohol consumption, which can affect liver enzyme levels",
+              "Maintaining a healthy weight through balanced meals and regular physical activity",
+              "Staying hydrated and monitoring overall calorie intake for kidney health"
+            ],
+            "questions_for_doctor": [
+              "What could be causing my fasting glucose to be above the normal range?",
+              "Should I be concerned about the slightly elevated AST and ALT levels, and what do they indicate?",
+              "Do you recommend any follow\u2011up testing or repeat labs to monitor these results?",
+              "What lifestyle changes could help improve my glucose and liver enzyme values?",
+              "Are there any specific foods or habits I should focus on to support kidney and liver health?"
+            ],
+            "medications": []
+          }
+        }
+      ]
+    },
+    {
+      "report": "03_lipid.txt",
+      "chars": 1862,
+      "median_latency_s": 6.338,
+      "median_input_tokens": 1003,
+      "median_output_tokens": 1717,
+      "median_reasoning_tokens": 1024,
+      "validity_rate": 1.0,
+      "runs": [
+        {
+          "latency_s": 4.062,
+          "input_tokens": 1003,
+          "output_tokens": 1038,
+          "reasoning_tokens": 435,
+          "billed_input_tokens": 802,
+          "billed_output_tokens": 1034,
+          "finish_reason": "COMPLETE",
+          "valid": true,
+          "output": {
+            "summary": "The lab tested a lipid panel. Total cholesterol 246 mg/dL, triglycerides 188 mg/dL, LDL 167 mg/dL, non\u2011HDL cholesterol 205 mg/dL, and Chol/HDL ratio 6.0 are all flagged high (H). HDL cholesterol 41 mg/dL is flagged low (L). VLDL cholesterol 38 mg/dL is within the reference range.",
+            "glossary": [
+              {
+                "term": "Cholesterol, Total",
+                "plain_language": "The overall amount of cholesterol in the blood."
+              },
+              {
+                "term": "Triglycerides",
+                "plain_language": "A type of fat in the blood that stores energy."
+              },
+              {
+                "term": "HDL Cholesterol",
+                "plain_language": "Good cholesterol that helps remove excess cholesterol from the blood."
+              },
+              {
+                "term": "VLDL Cholesterol (calc)",
+                "plain_language": "Very low\u2011density cholesterol, a type of fat that carries triglycerides."
+              },
+              {
+                "term": "LDL Cholesterol (calc, NIH)",
+                "plain_language": "Bad cholesterol that can build up in arteries."
+              },
+              {
+                "term": "Non\u2011HDL Cholesterol (calc)",
+                "plain_language": "All cholesterol except HDL, used to assess heart disease risk."
+              },
+              {
+                "term": "Chol/HDL Ratio",
+                "plain_language": "The ratio of total cholesterol to HDL cholesterol, higher values suggest higher risk."
+              },
+              {
+                "term": "Flag H",
+                "plain_language": "Result is above the printed reference range."
+              },
+              {
+                "term": "Flag L",
+                "plain_language": "Result is below the printed reference range."
+              },
+              {
+                "term": "Desirable, Borderline high, High",
+                "plain_language": "Categories used to describe cholesterol levels for heart disease risk."
+              }
+            ],
+            "diet": [
+              "Reducing saturated and trans fats",
+              "Limiting dietary cholesterol",
+              "Increasing fiber, fruits, and vegetables",
+              "Managing weight and regular physical activity",
+              "Moderating alcohol intake",
+              "Considering omega\u20113 fatty acids"
+            ],
+            "questions_for_doctor": [
+              "What do my high cholesterol, triglyceride, and LDL levels mean for my heart disease risk?",
+              "Should I change my diet or exercise routine based on these lipid results?",
+              "Is my current dose of atorvastatin appropriate given these lipid levels?",
+              "What are my target levels for HDL, LDL, and triglycerides?",
+              "Do I need any additional testing or follow\u2011up appointments?"
+            ],
+            "medications": [
+              {
+                "name": "ATORVASTATIN 10 MG TABLET",
+                "note": "Listed under Current Medications (per requisition) as 1 tab daily."
+              }
+            ]
+          }
+        },
+        {
+          "latency_s": 6.338,
+          "input_tokens": 1003,
+          "output_tokens": 1717,
+          "reasoning_tokens": 1024,
+          "billed_input_tokens": 802,
+          "billed_output_tokens": 1713,
+          "finish_reason": "COMPLETE",
+          "valid": true,
+          "output": {
+            "summary": "The lab tested a lipid panel for Maria Garcia. Total cholesterol was 246 mg/dL (high), triglycerides 188 mg/dL (high), HDL 41 mg/dL (low), LDL 167 mg/dL (high), non\u2011HDL cholesterol 205 mg/dL (high), and cholesterol/HDL ratio 6.0 (high). VLDL cholesterol was 38 mg/dL, which is within the normal range.",
+            "glossary": [
+              {
+                "term": "Lipid Panel",
+                "plain_language": "A group of blood tests that measure fats in the blood."
+              },
+              {
+                "term": "Cholesterol, Total",
+                "plain_language": "The overall amount of cholesterol in the blood."
+              },
+              {
+                "term": "Triglycerides",
+                "plain_language": "A type of fat in the blood that stores energy."
+              },
+              {
+                "term": "HDL Cholesterol",
+                "plain_language": "The \"good\" cholesterol that helps remove excess cholesterol from the blood."
+              },
+              {
+                "term": "VLDL Cholesterol",
+                "plain_language": "Very low density cholesterol that carries triglycerides from the liver."
+              },
+              {
+                "term": "LDL Cholesterol",
+                "plain_language": "The \"bad\" cholesterol that can build up in arteries."
+              },
+              {
+                "term": "Non-HDL Cholesterol",
+                "plain_language": "All cholesterol in the blood except the HDL portion."
+              },
+              {
+                "term": "Chol/HDL Ratio",
+                "plain_language": "The ratio of total cholesterol to HDL cholesterol, used to assess heart risk."
+              },
+              {
+                "term": "mg/dL",
+                "plain_language": "Milligrams per deciliter, a unit for measuring concentration in blood."
+              },
+              {
+                "term": "ratio",
+                "plain_language": "A number showing the relationship between two measured values."
+              },
+              {
+                "term": "Atorvastatin",
+                "plain_language": "A medication used to lower cholesterol levels."
+              },
+              {
+                "term": "Hyperlipidemia",
+                "plain_language": "A condition where there is too much fat in the blood."
+              },
+              {
+                "term": "E78.5",
+                "plain_language": "The ICD-10 code for unspecified hyperlipidemia."
+              }
+            ],
+            "diet": [
+              "Reducing saturated and trans fats",
+              "Increasing soluble fiber such as oats and beans",
+              "Adding omega\u20113 fatty acids from fish or plant sources",
+              "Maintaining a healthy weight through balanced meals",
+              "Regular physical activity",
+              "Limiting alcohol intake"
+            ],
+            "questions_for_doctor": [
+              "What do my high total cholesterol and triglyceride levels indicate for my cardiovascular risk?",
+              "Should I adjust my diet or exercise habits to improve my HDL and lower LDL?",
+              "Is my current Atorvastatin dose appropriate given these results?",
+              "What are the target levels for my cholesterol and triglycerides?",
+              "Do I need any additional tests or follow\u2011up appointments?"
+            ],
+            "medications": [
+              {
+                "name": "Atorvastatin 10 MG TABLET",
+                "note": "Listed as current medication (1 tab daily) in the report."
+              }
+            ]
+          }
+        },
+        {
+          "latency_s": 6.807,
+          "input_tokens": 1003,
+          "output_tokens": 1954,
+          "reasoning_tokens": 1024,
+          "billed_input_tokens": 802,
+          "billed_output_tokens": 1950,
+          "finish_reason": "COMPLETE",
+          "valid": true,
+          "output": {
+            "summary": "The lipid panel measured total cholesterol, triglycerides, HDL, VLDL, LDL, non-HDL cholesterol, and cholesterol/HDL ratio. Total cholesterol 246 mg/dL, triglycerides 188 mg/dL, LDL 167 mg/dL, non-HDL 205 mg/dL, and cholesterol/HDL ratio 6.0 are above their reference ranges. HDL cholesterol 41 mg/dL is below its reference range. VLDL cholesterol 38 mg/dL is within the normal range.",
+            "glossary": [
+              {
+                "term": "Cholesterol, Total",
+                "plain_language": "Total amount of cholesterol in the blood, a fat-like substance."
+              },
+              {
+                "term": "Triglycerides",
+                "plain_language": "A type of fat in the blood that stores energy."
+              },
+              {
+                "term": "HDL Cholesterol",
+                "plain_language": "High-density lipoprotein, the \"good\" cholesterol that helps remove cholesterol from arteries."
+              },
+              {
+                "term": "VLDL Cholesterol (calc)",
+                "plain_language": "Very-low-density lipoprotein, a type of cholesterol that carries triglycerides; calculated value."
+              },
+              {
+                "term": "LDL Cholesterol (calc, NIH)",
+                "plain_language": "Low-density lipoprotein, the \"bad\" cholesterol that can build up in arteries; calculated using the NIH Sampson method."
+              },
+              {
+                "term": "Non-HDL Cholesterol (calc)",
+                "plain_language": "Total cholesterol minus HDL, representing other cholesterol types that may raise heart risk."
+              },
+              {
+                "term": "Chol/HDL Ratio",
+                "plain_language": "Ratio of total cholesterol to HDL cholesterol, used to assess heart disease risk."
+              },
+              {
+                "term": "Flag H",
+                "plain_language": "Indicates the result is above the reference range."
+              },
+              {
+                "term": "Flag L",
+                "plain_language": "Indicates the result is below the reference range."
+              },
+              {
+                "term": "mg/dL",
+                "plain_language": "Milligrams per deciliter, a unit for measuring concentration in blood."
+              },
+              {
+                "term": "ratio",
+                "plain_language": "A number showing the relationship between two values."
+              },
+              {
+                "term": "Desirable, Borderline high, High",
+                "plain_language": "Categories describing total cholesterol levels."
+              },
+              {
+                "term": "Optimal, Near optimal, Borderline, High, Very high",
+                "plain_language": "Categories describing LDL cholesterol levels."
+              },
+              {
+                "term": "Normal, Borderline, High",
+                "plain_language": "Categories describing triglyceride levels."
+              },
+              {
+                "term": "NIH (Sampson) equation",
+                "plain_language": "A formula used to calculate LDL cholesterol from other lab values."
+              },
+              {
+                "term": "ATORVASTATIN",
+                "plain_language": "A medication used to lower cholesterol."
+              },
+              {
+                "term": "Hyperlipidemia",
+                "plain_language": "High levels of fats in the blood."
+              },
+              {
+                "term": "E78.5",
+                "plain_language": "ICD-10 code for unspecified hyperlipidemia."
+              }
+            ],
+            "diet": [
+              "Foods high in saturated fat such as fatty meats, butter, and full\u2011fat dairy",
+              "Trans\u2011fat containing items like some baked goods and processed snacks",
+              "Dietary cholesterol from eggs, shellfish, and organ meats",
+              "Carbohydrate intake, especially refined sugars and starches",
+              "Physical activity and weight management",
+              "Alcohol consumption",
+              "Omega\u20113 fatty acids from fish or supplements",
+              "Soluble fiber from oats, beans, and fruits"
+            ],
+            "questions_for_doctor": [
+              "What do my cholesterol and triglyceride levels mean for my cardiovascular risk?",
+              "Should I change my current statin dosage or consider additional therapy based on these results?",
+              "How often should I repeat lipid testing to monitor my levels?",
+              "What lifestyle changes could help improve my HDL and lower my LDL and triglycerides?",
+              "Do any of my medications interact with the lipid results or affect how I should interpret them?"
+            ],
+            "medications": [
+              {
+                "name": "ATORVASTATIN 10 MG TABLET",
+                "note": "Listed in the current medications section of the report."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "report": "04_thyroid.txt",
+      "chars": 1808,
+      "median_latency_s": 7.202,
+      "median_input_tokens": 1000,
+      "median_output_tokens": 1553,
+      "median_reasoning_tokens": 772,
+      "validity_rate": 1.0,
+      "runs": [
+        {
+          "latency_s": 7.202,
+          "input_tokens": 1000,
+          "output_tokens": 1553,
+          "reasoning_tokens": 772,
+          "billed_input_tokens": 799,
+          "billed_output_tokens": 1549,
+          "finish_reason": "COMPLETE",
+          "valid": true,
+          "output": {
+            "summary": "The lab tested a comprehensive thyroid panel. TSH was 7.840 uIU/mL, which is above the reference range of 0.450\u20114.500 and flagged high. Thyroid Peroxidase (TPO) antibody was 212 IU/mL, also above the reference range of 0\u201134 and flagged high. All other thyroid values (Free T4, Free T3, Total T3, Reverse T3) were within their printed reference ranges.",
+            "glossary": [
+              {
+                "term": "TSH",
+                "plain_language": "A hormone that the pituitary gland makes to tell the thyroid to work."
+              },
+              {
+                "term": "T4, Free (Direct)",
+                "plain_language": "The amount of free thyroxine hormone in the blood, measured directly."
+              },
+              {
+                "term": "T3, Free",
+                "plain_language": "The amount of free triiodothyronine hormone in the blood."
+              },
+              {
+                "term": "T3, Total",
+                "plain_language": "The total amount of triiodothyronine hormone in the blood, both free and bound."
+              },
+              {
+                "term": "Thyroid Peroxidase (TPO) Ab",
+                "plain_language": "An antibody that attacks an enzyme in the thyroid; high levels suggest an autoimmune thyroid condition."
+              },
+              {
+                "term": "Thyroglobulin Antibody",
+                "plain_language": "An antibody that targets a protein made by thyroid cells; often present in autoimmune thyroid disease."
+              },
+              {
+                "term": "Reverse T3",
+                "plain_language": "A form of thyroid hormone that is generally inactive and can affect metabolism."
+              },
+              {
+                "term": "uIU/mL",
+                "plain_language": "Units used to measure very small amounts of hormones like TSH."
+              },
+              {
+                "term": "ng/dL",
+                "plain_language": "Units used to measure thyroid hormones such as free T4 and total T3."
+              },
+              {
+                "term": "pg/mL",
+                "plain_language": "Units used to measure very small amounts of free T3."
+              },
+              {
+                "term": "IU/mL",
+                "plain_language": "Units used to measure antibody levels."
+              },
+              {
+                "term": "Reference range",
+                "plain_language": "The normal range of a test result for a healthy adult."
+              },
+              {
+                "term": "Flag H",
+                "plain_language": "A notation indicating the result is above the reference range."
+              }
+            ],
+            "diet": [
+              "Foods rich in iodine, such as seaweed, dairy, and eggs, which support thyroid hormone production.",
+              "Selenium\u2011containing foods like Brazil nuts, fish, and meat, which may help thyroid antioxidant activity.",
+              "Potential goitrogenic foods (e.g., raw cruciferous vegetables) that can affect thyroid function when consumed in large amounts.",
+              "Gluten and dairy intake, which some people with autoimmune thyroid conditions discuss with their clinician.",
+              "Biotin supplements, which can interfere with thyroid test results if taken within 72 hours of blood draw."
+            ],
+            "questions_for_doctor": [
+              "What do the high TSH and TPO antibody results suggest about my thyroid function and any possible autoimmune thyroid disease?",
+              "Do I need additional testing or imaging to determine the cause of the elevated TSH and TPO antibodies?",
+              "How might my diet or any supplements I take be affecting these thyroid results?",
+              "Should I be concerned about the possibility of hypothyroidism based on these findings?",
+              "What follow\u2011up steps or monitoring do you recommend given these results?"
+            ],
+            "medications": []
+          }
+        },
+        {
+          "latency_s": 7.998,
+          "input_tokens": 1000,
+          "output_tokens": 1742,
+          "reasoning_tokens": 1024,
+          "billed_input_tokens": 799,
+          "billed_output_tokens": 1738,
+          "finish_reason": "COMPLETE",
+          "valid": true,
+          "output": {
+            "summary": "The lab tested a comprehensive thyroid panel, including TSH, free T4, free T3, total T3, thyroid peroxidase antibody, thyroglobulin antibody, and reverse T3. TSH was 7.840 uIU/mL, which is high and above the reference range of 0.450\u20114.500. Thyroid peroxidase antibody was 212 IU/mL, which is high and above the reference range of 0\u201134. All other thyroid test results were within their printed reference ranges.",
+            "glossary": [
+              {
+                "term": "TSH",
+                "plain_language": "Thyroid\u2011stimulating hormone, a hormone made by the pituitary gland that tells the thyroid to produce thyroid hormone."
+              },
+              {
+                "term": "uIU/mL",
+                "plain_language": "Micro\u2011international units per milliliter, a unit used to measure TSH in the blood."
+              },
+              {
+                "term": "T4, Free (Direct)",
+                "plain_language": "The amount of inactive thyroid hormone (thyroxine) that is not bound to proteins in the blood."
+              },
+              {
+                "term": "ng/dL",
+                "plain_language": "Nanograms per deciliter, a unit for measuring thyroid hormone levels."
+              },
+              {
+                "term": "T3, Free",
+                "plain_language": "The amount of active thyroid hormone (triiodothyronine) that is not bound to proteins in the blood."
+              },
+              {
+                "term": "pg/mL",
+                "plain_language": "Picograms per milliliter, a unit for measuring free T3."
+              },
+              {
+                "term": "T3, Total",
+                "plain_language": "Total amount of active thyroid hormone in the blood, including both bound and unbound forms."
+              },
+              {
+                "term": "Thyroid Peroxidase (TPO) Antibody",
+                "plain_language": "An antibody that attacks an enzyme in the thyroid; high levels suggest an autoimmune thyroid condition."
+              },
+              {
+                "term": "Thyroglobulin Antibody",
+                "plain_language": "An antibody that attacks a protein made by the thyroid; often present in autoimmune thyroid disease."
+              },
+              {
+                "term": "Reverse T3",
+                "plain_language": "An inactive form of thyroid hormone that the body can convert into active thyroid hormone."
+              }
+            ],
+            "diet": [
+              "Iodine intake from foods such as iodized salt, seaweed, dairy, and eggs.",
+              "Selenium\u2011rich foods like Brazil nuts, fish, and whole grains, which support thyroid health.",
+              "Potential effects of goitrogenic foods (e.g., raw cruciferous vegetables, soy) on thyroid function.",
+              "Gluten\u2011free or reduced gluten diets if autoimmune thyroid disease is suspected.",
+              "Biotin supplements, which can interfere with thyroid lab results if taken within 72 hours of testing."
+            ],
+            "questions_for_doctor": [
+              "What do the high TSH and thyroid peroxidase antibody results indicate about my thyroid function?",
+              "Do I need additional testing or imaging to determine the cause of these elevated results?",
+              "Could these findings suggest an autoimmune thyroid condition, and what does that mean for my care?",
+              "What lifestyle or dietary changes might help manage these thyroid test results?",
+              "Should I repeat this thyroid panel after making any dietary changes or after a certain time period?"
+            ],
+            "medications": []
+          }
+        },
+        {
+          "latency_s": 5.113,
+          "input_tokens": 1000,
+          "output_tokens": 1257,
+          "reasoning_tokens": 651,
+          "billed_input_tokens": 799,
+          "billed_output_tokens": 1253,
+          "finish_reason": "COMPLETE",
+          "valid": true,
+          "output": {
+            "summary": "A comprehensive thyroid panel was performed. Two results are flagged high: TSH is 7.840 uIU/mL (reference 0.450\u20114.500) and Thyroid Peroxidase Antibody is 212 IU/mL (reference 0\u201134). All other thyroid values are within their printed reference ranges.",
+            "glossary": [
+              {
+                "term": "TSH",
+                "plain_language": "A hormone that the pituitary gland makes to tell the thyroid to work."
+              },
+              {
+                "term": "uIU/mL",
+                "plain_language": "Units used to measure very small amounts of TSH in the blood."
+              },
+              {
+                "term": "T4, Free (Direct)",
+                "plain_language": "The amount of the thyroid hormone thyroxine that is not bound to proteins in the blood."
+              },
+              {
+                "term": "ng/dL",
+                "plain_language": "Nanograms per deciliter, a unit for measuring hormone levels."
+              },
+              {
+                "term": "T3, Free",
+                "plain_language": "The amount of the thyroid hormone triiodothyronine that is not bound to proteins."
+              },
+              {
+                "term": "pg/mL",
+                "plain_language": "Picograms per milliliter, a very small unit for measuring hormone levels."
+              },
+              {
+                "term": "Thyroid Peroxidase (TPO) Ab",
+                "plain_language": "Antibodies that attack an enzyme in the thyroid; high levels can indicate an autoimmune thyroid condition."
+              },
+              {
+                "term": "IU/mL",
+                "plain_language": "International units per milliliter, used to measure antibody levels."
+              },
+              {
+                "term": "Thyroglobulin Antibody",
+                "plain_language": "Antibodies that target a protein made by thyroid cells; often checked in autoimmune thyroid disease."
+              },
+              {
+                "term": "Reverse T3",
+                "plain_language": "A form of thyroid hormone that is not active and can affect metabolism."
+              }
+            ],
+            "diet": [
+              "Iodine-rich foods such as iodized salt, seaweed, dairy, and eggs",
+              "Selenium\u2011containing foods like Brazil nuts, fish, and whole grains",
+              "Limiting excessive intake of goitrogenic foods (e.g., raw cruciferous vegetables) if advised",
+              "Discussing biotin supplement use, as it can interfere with thyroid test results"
+            ],
+            "questions_for_doctor": [
+              "What does the high TSH level suggest about my thyroid function?",
+              "Should I be concerned about the high thyroid peroxidase antibody result?",
+              "Do I need any additional tests or follow\u2011up appointments based on these results?",
+              "Could my diet, supplements, or stress be affecting these thyroid measurements?",
+              "What lifestyle changes might help support my thyroid health?"
+            ],
+            "medications": []
+          }
+        }
+      ]
+    },
+    {
+      "report": "05_hba1c.txt",
+      "chars": 1963,
+      "median_latency_s": 7.254,
+      "median_input_tokens": 1026,
+      "median_output_tokens": 1615,
+      "median_reasoning_tokens": 1023,
+      "validity_rate": 1.0,
+      "runs": [
+        {
+          "latency_s": 7.254,
+          "input_tokens": 1026,
+          "output_tokens": 1615,
+          "reasoning_tokens": 1023,
+          "billed_input_tokens": 825,
+          "billed_output_tokens": 1610,
+          "finish_reason": "COMPLETE",
+          "valid": true,
+          "output": {
+            "summary": "The lab tested Hemoglobin A1c, estimated average glucose, fasting glucose, and fasting insulin. Hemoglobin A1c was 6.3% (high, above 4.8\u20115.6%). Fasting glucose was 108 mg/dL (high, above 70\u201199 mg/dL). Insulin was 14.2 uIU/mL, which is within the normal range of 2.6\u201124.9 uIU/mL.",
+            "glossary": [
+              {
+                "term": "Hemoglobin A1c",
+                "plain_language": "A test that shows average blood sugar over the past 2\u20113 months."
+              },
+              {
+                "term": "Estimated Average Glucose (eAG)",
+                "plain_language": "A calculated value that estimates the average blood sugar level in mg/dL."
+              },
+              {
+                "term": "Fasting glucose",
+                "plain_language": "Blood sugar measured after not eating for several hours."
+              },
+              {
+                "term": "Insulin",
+                "plain_language": "A hormone that helps the body use sugar for energy."
+              },
+              {
+                "term": "uIU/mL",
+                "plain_language": "Units used to measure insulin concentration in the blood."
+              },
+              {
+                "term": "mg/dL",
+                "plain_language": "Milligrams of substance per deciliter of blood, a common unit for glucose."
+              },
+              {
+                "term": "H (flag)",
+                "plain_language": "Indicates the result is above the reference range."
+              },
+              {
+                "term": "EDTA",
+                "plain_language": "A chemical added to blood samples to prevent clotting."
+              },
+              {
+                "term": "SST",
+                "plain_language": "Serum separator tube, a type of blood collection tube."
+              }
+            ],
+            "diet": [
+              "Carbohydrate intake and choosing complex carbs like whole grains",
+              "Portion control and balanced meals",
+              "Frequency of meals and avoiding long fasting periods",
+              "Physical activity and daily movement",
+              "Limiting sugary drinks and added sugars"
+            ],
+            "questions_for_doctor": [
+              "What lifestyle changes can help lower my Hemoglobin A1c and fasting glucose?",
+              "Should I repeat these tests in a few months to track progress?",
+              "Do I need to adjust my current metformin dose based on these results?",
+              "What are the target ranges for my A1c and fasting glucose going forward?",
+              "How often should I monitor my blood sugar at home?"
+            ],
+            "medications": [
+              {
+                "name": "METFORMIN HCL 500 MG TABLET",
+                "note": "Listed in the current medications section; no specific relation to test results noted in the report."
+              }
+            ]
+          }
+        },
+        {
+          "latency_s": 11.035,
+          "input_tokens": 1026,
+          "output_tokens": 1702,
+          "reasoning_tokens": 1024,
+          "billed_input_tokens": 825,
+          "billed_output_tokens": 1698,
+          "finish_reason": "COMPLETE",
+          "valid": true,
+          "output": {
+            "summary": "The lab tested hemoglobin A1c, fasting glucose, estimated average glucose, and fasting insulin. Your hemoglobin A1c of 6.3% is above the reference range of 4.8-5.6% and is flagged high. Your fasting glucose of 108 mg/dL is also above the normal range of 70-99 mg/dL and is flagged high. Estimated average glucose is 134 mg/dL (calculated) and fasting insulin is 14.2 uIU/mL, which is within its reference range.",
+            "glossary": [
+              {
+                "term": "Hemoglobin A1c",
+                "plain_language": "A test that shows average blood sugar over the past 2-3 months, expressed as a percentage."
+              },
+              {
+                "term": "Estimated Average Glucose (eAG)",
+                "plain_language": "A calculated value that estimates the average blood sugar level in mg/dL based on the A1c result."
+              },
+              {
+                "term": "Fasting glucose",
+                "plain_language": "Blood sugar measured after not eating for a period of time, shown in mg/dL."
+              },
+              {
+                "term": "Insulin",
+                "plain_language": "A hormone that helps move sugar from the blood into cells; measured in uIU/mL."
+              },
+              {
+                "term": "uIU/mL",
+                "plain_language": "Units used to measure insulin concentration in the blood."
+              },
+              {
+                "term": "mg/dL",
+                "plain_language": "Milligrams of substance per deciliter of blood, a common unit for glucose."
+              },
+              {
+                "term": "%",
+                "plain_language": "Percent, used for hemoglobin A1c."
+              },
+              {
+                "term": "Prediabetes",
+                "plain_language": "A condition where blood sugar is higher than normal but not yet high enough to be called diabetes."
+              },
+              {
+                "term": "Obesity",
+                "plain_language": "A condition characterized by excess body fat that may affect health."
+              },
+              {
+                "term": "Metformin HCL",
+                "plain_language": "A medication used to help control blood sugar, listed as 500 mg tablets taken twice daily with meals."
+              }
+            ],
+            "diet": [
+              "Carbohydrate intake and types of carbs eaten",
+              "Meal timing and spacing throughout the day",
+              "Portion sizes and calorie balance",
+              "Physical activity levels and daily movement",
+              "Sugar-sweetened beverages and added sugars"
+            ],
+            "questions_for_doctor": [
+              "What do my A1c and fasting glucose results mean for my risk of developing diabetes?",
+              "Should I consider changes to my diet or exercise routine based on these lab values?",
+              "How often should these blood sugar tests be repeated to monitor my trends?",
+              "Are there any additional tests that would help clarify my metabolic health?",
+              "Is my current medication appropriate given these lab results?"
+            ],
+            "medications": [
+              {
+                "name": "METFORMIN HCL 500 MG TABLET",
+                "note": "Listed under CURRENT MEDICATIONS as 1 tab by mouth twice daily with meals."
+              }
+            ]
+          }
+        },
+        {
+          "latency_s": 4.19,
+          "input_tokens": 1026,
+          "output_tokens": 982,
+          "reasoning_tokens": 530,
+          "billed_input_tokens": 825,
+          "billed_output_tokens": 978,
+          "finish_reason": "COMPLETE",
+          "valid": true,
+          "output": {
+            "summary": "The lab tested Hemoglobin A1c, fasting glucose, insulin, and estimated average glucose. Hemoglobin A1c was 6.3% (high, reference 4.8-5.6) and fasting glucose was 108 mg/dL (high, reference 70-99). Insulin was 14.2 uIU/mL, which is within the normal range of 2.6-24.9. Estimated average glucose was calculated at 134 mg/dL.",
+            "glossary": [
+              {
+                "term": "Hemoglobin A1c",
+                "plain_language": "A test that shows average blood sugar over the past 2-3 months."
+              },
+              {
+                "term": "Estimated Average Glucose (eAG)",
+                "plain_language": "A calculated value that converts the A1c result into an average daily blood sugar number."
+              },
+              {
+                "term": "Fasting glucose",
+                "plain_language": "Blood sugar measured after not eating for several hours, used to check for diabetes risk."
+              },
+              {
+                "term": "Insulin",
+                "plain_language": "A hormone that helps the body move sugar from the blood into cells for energy."
+              },
+              {
+                "term": "Prediabetes",
+                "plain_language": "A condition where blood sugar is higher than normal but not yet high enough to be called diabetes."
+              },
+              {
+                "term": "Obesity",
+                "plain_language": "Having excess body weight that can affect health and increase disease risk."
+              },
+              {
+                "term": "Metformin HCL",
+                "plain_language": "A medication used to help control blood sugar levels."
+              }
+            ],
+            "diet": [
+              "Carbohydrate intake and types of carbs eaten",
+              "Meal timing and spacing throughout the day",
+              "Portion sizes and calorie balance",
+              "Physical activity level and exercise habits",
+              "Weight management strategies",
+              "Sugar-sweetened beverage consumption",
+              "Fiber-rich foods such as vegetables, fruits, and whole grains"
+            ],
+            "questions_for_doctor": [
+              "What lifestyle changes do you recommend to lower my Hemoglobin A1c and fasting glucose?",
+              "Should I be evaluated for diabetes based on these results?",
+              "How do my insulin levels indicate my pancreas is functioning?",
+              "Is my current metformin dose appropriate given these lab values?",
+              "Would a referral to a dietitian be helpful for managing my blood sugar?"
+            ],
+            "medications": [
+              {
+                "name": "METFORMIN HCL 500 MG TABLET",
+                "note": "Listed under current medications; no specific relation to lab results noted."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "report": "06_urinalysis.txt",
+      "chars": 2432,
+      "median_latency_s": 7.837,
+      "median_input_tokens": 1037,
+      "median_output_tokens": 2088,
+      "median_reasoning_tokens": 1024,
+      "validity_rate": 1.0,
+      "runs": [
+        {
+          "latency_s": 8.213,
+          "input_tokens": 1037,
+          "output_tokens": 2097,
+          "reasoning_tokens": 1024,
+          "billed_input_tokens": 836,
+          "billed_output_tokens": 2093,
+          "finish_reason": "COMPLETE",
+          "valid": true,
+          "output": {
+            "summary": "The lab performed a complete urinalysis on a clean\u2011catch urine sample collected on 08/05/2026. Results flagged as abnormal include cloudy appearance, trace protein (mg/dL), positive nitrite, 2+ leukocyte esterase, high white blood cells (25\u201150/hpf), and many bacteria per high power field. Specific gravity, pH, and urobilinogen were within their printed reference ranges. A urine culture is pending and will be reported separately.",
+            "glossary": [
+              {
+                "term": "Urinalysis",
+                "plain_language": "A set of tests that examine urine to look for signs of infection, kidney problems, or other health issues."
+              },
+              {
+                "term": "Specific Gravity",
+                "plain_language": "A measure of how concentrated the urine is compared to water."
+              },
+              {
+                "term": "pH",
+                "plain_language": "A number that shows how acidic or basic the urine is."
+              },
+              {
+                "term": "Protein",
+                "plain_language": "A substance that can leak into urine when the kidneys are not working as well as they should."
+              },
+              {
+                "term": "Nitrite",
+                "plain_language": "A chemical that certain urine bacteria can turn into; a positive result may suggest a urinary infection."
+              },
+              {
+                "term": "Leukocyte Esterase",
+                "plain_language": "A test that detects white blood cells in the urine, which can indicate inflammation or infection."
+              },
+              {
+                "term": "WBC",
+                "plain_language": "White blood cells that help fight infection; a high count in urine can be a sign of infection."
+              },
+              {
+                "term": "RBC",
+                "plain_language": "Red blood cells; their presence in urine can indicate bleeding or kidney issues."
+              },
+              {
+                "term": "Bacteria",
+                "plain_language": "Microscopic organisms that can cause infections; seeing many bacteria in urine is abnormal."
+              },
+              {
+                "term": "Squamous Epithelial",
+                "plain_language": "Cells from the outer lining of the urinary tract; a few are normal."
+              },
+              {
+                "term": "Casts",
+                "plain_language": "Tube\u2011shaped pieces of cells or protein that can form in the kidneys."
+              },
+              {
+                "term": "Crystals",
+                "plain_language": "Hard particles that can form in urine and may be linked to kidney stones or metabolic conditions."
+              },
+              {
+                "term": "Mucus",
+                "plain_language": "A slippery substance produced by the urinary tract; its presence can be normal."
+              },
+              {
+                "term": "Dysuria",
+                "plain_language": "Painful or burning feeling when urinating."
+              },
+              {
+                "term": "Frequency of micturition",
+                "plain_language": "Needing to urinate more often than usual."
+              },
+              {
+                "term": "CLIA",
+                "plain_language": "A federal certification that a lab meets standards for testing human samples."
+              },
+              {
+                "term": "A (Abnormal)",
+                "plain_language": "A flag indicating the result is outside the normal reference range."
+              },
+              {
+                "term": "H (High)",
+                "plain_language": "A flag indicating the result is above the normal reference range."
+              },
+              {
+                "term": "Cloudy",
+                "plain_language": "Urine that looks milky or opaque rather than clear."
+              },
+              {
+                "term": "Trace",
+                "plain_language": "A very small amount, just enough to be detected."
+              },
+              {
+                "term": "2+",
+                "plain_language": "A moderate amount of leukocyte esterase detected in the urine."
+              },
+              {
+                "term": "Many",
+                "plain_language": "A large number of bacteria seen under the microscope."
+              },
+              {
+                "term": "Urobilinogen",
+                "plain_language": "A waste product from hemoglobin that gives urine its yellow color."
+              }
+            ],
+            "diet": [
+              "Staying well\u2011hydrated with water and limiting caffeine or alcohol, which can irritate the bladder.",
+              "Eating a balanced diet with moderate protein and avoiding excessive sugar, which may affect urine composition.",
+              "Considering foods or drinks that support urinary health, such as cranberry or probiotic\u2011rich yogurt, to discuss with your clinician.",
+              "Managing intake of acidic foods if you notice they affect urinary comfort."
+            ],
+            "questions_for_doctor": [
+              "What do the abnormal nitrite and leukocyte esterase results suggest about my urine sample?",
+              "Do I need to start any medication based on these abnormal findings, or should I wait for the urine culture results?",
+              "When can I expect the urine culture and sensitivity results, and how will I be notified?",
+              "Should I increase my fluid intake or avoid certain foods and drinks to help clear any infection?",
+              "Is the trace protein in my urine a concern, and does it require any follow\u2011up testing?"
+            ],
+            "medications": []
+          }
+        },
+        {
+          "latency_s": 7.837,
+          "input_tokens": 1037,
+          "output_tokens": 2088,
+          "reasoning_tokens": 1024,
+          "billed_input_tokens": 836,
+          "billed_output_tokens": 2084,
+          "finish_reason": "COMPLETE",
+          "valid": true,
+          "output": {
+            "summary": "The lab performed a complete urinalysis on a clean\u2011catch urine sample collected on 08/05/2026. Several results were flagged as abnormal: appearance was cloudy, protein was trace, nitrite was positive, leukocyte esterase was 2+, white blood cells were 25\u201150 per high\u2011power field, and many bacteria were seen. Most other values, including specific gravity, pH, glucose, ketones, blood, bilirubin, urobilinogen, red blood cells, and casts, were within the printed reference ranges. A urine culture is pending and will be reported separately.",
+            "glossary": [
+              {
+                "term": "Urinalysis",
+                "plain_language": "A test that examines urine to check for signs of infection, kidney problems, or other health issues."
+              },
+              {
+                "term": "Specific Gravity",
+                "plain_language": "A measure of how concentrated the urine is."
+              },
+              {
+                "term": "pH",
+                "plain_language": "A number that shows how acidic or basic the urine is."
+              },
+              {
+                "term": "Protein",
+                "plain_language": "A substance that can appear in urine when the kidneys are not filtering properly."
+              },
+              {
+                "term": "Glucose",
+                "plain_language": "Sugar that can be present in urine, often a sign of high blood sugar."
+              },
+              {
+                "term": "Ketones",
+                "plain_language": "Substances produced when the body burns fat instead of sugar for energy."
+              },
+              {
+                "term": "Blood",
+                "plain_language": "Red blood cells in urine, which can indicate bleeding or irritation in the urinary tract."
+              },
+              {
+                "term": "Bilirubin",
+                "plain_language": "A waste product from red blood cells that can make urine look yellow."
+              },
+              {
+                "term": "Urobilinogen",
+                "plain_language": "A byproduct of bilirubin that is normally present in small amounts in urine."
+              },
+              {
+                "term": "Nitrite",
+                "plain_language": "A chemical that can be produced by bacteria in the urine."
+              },
+              {
+                "term": "Leukocyte Esterase",
+                "plain_language": "A test that detects white blood cells, which are often present when there is an infection."
+              },
+              {
+                "term": "WBC",
+                "plain_language": "White blood cells that help fight infection; their presence in urine can indicate inflammation."
+              },
+              {
+                "term": "RBC",
+                "plain_language": "Red blood cells that can appear in urine if there is bleeding."
+              },
+              {
+                "term": "Bacteria",
+                "plain_language": "Microscopic organisms that can cause urinary tract infections."
+              },
+              {
+                "term": "Squamous Epithelial",
+                "plain_language": "Cells from the outer lining of the urinary tract that can be seen under a microscope."
+              },
+              {
+                "term": "Casts",
+                "plain_language": "Small tube\u2011shaped pieces of cells or protein that can form in the kidneys."
+              },
+              {
+                "term": "Crystals",
+                "plain_language": "Mineral particles that can form in urine and sometimes cause stones."
+              },
+              {
+                "term": "Mucus",
+                "plain_language": "A slippery substance that can be present in urine."
+              },
+              {
+                "term": "A (Abnormal)",
+                "plain_language": "A flag indicating the result is outside the normal reference range."
+              },
+              {
+                "term": "H (High)",
+                "plain_language": "A flag indicating the result is above the normal reference range."
+              },
+              {
+                "term": "dipstick/micro",
+                "plain_language": "Methods used to test urine: a dipstick test and a microscopic examination."
+              },
+              {
+                "term": "clean catch midstream",
+                "plain_language": "A way to collect urine that reduces the chance of contamination."
+              },
+              {
+                "term": "dysuria",
+                "plain_language": "Painful or burning feeling when urinating."
+              },
+              {
+                "term": "frequency of micturition",
+                "plain_language": "Needing to urinate more often than usual."
+              }
+            ],
+            "diet": [
+              "Staying well hydrated to help flush the urinary tract",
+              "Limiting caffeine, alcohol, and spicy foods that can irritate the bladder",
+              "Discussing the role of cranberry juice or D\u2011mannose with your clinician",
+              "Balancing sugar intake to support overall urinary health"
+            ],
+            "questions_for_doctor": [
+              "What do the positive nitrite and many bacteria mean for my urinary health?",
+              "Should I be concerned about the trace protein in my urine?",
+              "Do the elevated white blood cells indicate an infection that needs treatment?",
+              "Is the cloudy appearance of my urine related to the abnormal findings?",
+              "When can I expect the results of the urine culture that was ordered?"
+            ],
+            "medications": []
+          }
+        },
+        {
+          "latency_s": 6.101,
+          "input_tokens": 1037,
+          "output_tokens": 1485,
+          "reasoning_tokens": 689,
+          "billed_input_tokens": 836,
+          "billed_output_tokens": 1481,
+          "finish_reason": "COMPLETE",
+          "valid": true,
+          "output": {
+            "summary": "A complete urinalysis was performed on a clean\u2011catch urine sample. Abnormal results include cloudy appearance (reference clear), trace protein (mg/dL, reference negative), positive nitrite (reference negative), 2+ leukocyte esterase (reference negative), high WBC count 25\u201150/hpf (reference 0\u20115/hpf), and many bacteria/hpf (reference none seen). All other measured values such as specific gravity 1.020, pH 6.0, glucose negative, and urobilinogen 0.2 mg/dL are within their printed reference ranges.",
+            "glossary": [
+              {
+                "term": "Urinalysis",
+                "plain_language": "A test that examines urine to look for signs of infection, kidney problems, or other health issues."
+              },
+              {
+                "term": "Specific Gravity",
+                "plain_language": "A measure of how concentrated the urine is."
+              },
+              {
+                "term": "pH",
+                "plain_language": "A scale that shows how acidic or basic the urine is."
+              },
+              {
+                "term": "Protein",
+                "plain_language": "A substance that can appear in urine when the kidneys are not filtering properly."
+              },
+              {
+                "term": "Nitrite",
+                "plain_language": "A chemical that can be produced by certain bacteria in the urine."
+              },
+              {
+                "term": "Leukocyte Esterase",
+                "plain_language": "A test that detects white blood cells, which can indicate an infection."
+              },
+              {
+                "term": "WBC (White Blood Cell)",
+                "plain_language": "Cells that fight infection; a high count in urine can signal an infection."
+              },
+              {
+                "term": "RBC (Red Blood Cell)",
+                "plain_language": "Cells that carry oxygen; finding them in urine can indicate bleeding or kidney issues."
+              },
+              {
+                "term": "Bacteria",
+                "plain_language": "Microorganisms that can cause infections when present in urine."
+              },
+              {
+                "term": "Squamous Epithelial",
+                "plain_language": "Cells from the outer lining of the urinary tract; usually present in small amounts."
+              },
+              {
+                "term": "Casts",
+                "plain_language": "Tube\u2011shaped pieces of cells or protein that can form in the kidneys."
+              },
+              {
+                "term": "Crystals",
+                "plain_language": "Mineral particles that can form in urine and sometimes cause stones."
+              },
+              {
+                "term": "Mucus",
+                "plain_language": "A slippery substance that can be present in urine."
+              },
+              {
+                "term": "Dysuria",
+                "plain_language": "Painful or burning feeling when urinating."
+              },
+              {
+                "term": "Frequency of micturition",
+                "plain_language": "Needing to urinate more often than usual."
+              }
+            ],
+            "diet": [
+              "Staying well\u2011hydrated to help keep urine less concentrated",
+              "Limiting foods high in protein if protein in urine is a concern",
+              "Reducing sugar intake to help control blood sugar levels",
+              "Considering cranberry or probiotic foods that some people use for urinary comfort",
+              "Maintaining a balanced diet to support overall kidney health"
+            ],
+            "questions_for_doctor": [
+              "What do the cloudy appearance and trace protein in my urine mean for my health?",
+              "Why are nitrite and leukocyte esterase positive, and does this indicate an infection?",
+              "What should I do about the high white blood cell count found in my urine?",
+              "When will the urine culture results be available, and will I need antibiotics?",
+              "Are there any lifestyle changes I should consider based on these abnormal findings?"
+            ],
+            "medications": []
+          }
+        }
+      ]
+    },
+    {
+      "report": "07_vitamin.txt",
+      "chars": 2169,
+      "median_latency_s": 6.204,
+      "median_input_tokens": 1047,
+      "median_output_tokens": 1297,
+      "median_reasoning_tokens": 517,
+      "validity_rate": 1.0,
+      "runs": [
+        {
+          "latency_s": 6.504,
+          "input_tokens": 1047,
+          "output_tokens": 1092,
+          "reasoning_tokens": 448,
+          "billed_input_tokens": 846,
+          "billed_output_tokens": 1088,
+          "finish_reason": "COMPLETE",
+          "valid": true,
+          "output": {
+            "summary": "The lab tested a vitamin and nutrition panel. Vitamin D was 17.2 ng/mL, which is below the normal range of 30.0\u2011100.0 ng/mL (flag L). Zinc was 62 \u00b5g/dL, also below the normal range of 70\u2011120 \u00b5g/dL (flag L). All other measured values, including Vitamin B12, folate, ferritin, iron, iron binding capacity, iron saturation, magnesium, and Vitamin B6, were within their reference ranges.",
+            "glossary": [
+              {
+                "term": "Vitamin D, 25-Hydroxy",
+                "plain_language": "A blood test that measures the amount of vitamin D in the body."
+              },
+              {
+                "term": "Vitamin B12",
+                "plain_language": "A vitamin important for nerve function and the production of red blood cells."
+              },
+              {
+                "term": "Folate (Folic Acid), Serum",
+                "plain_language": "A vitamin needed for making DNA and preventing certain birth defects."
+              },
+              {
+                "term": "Ferritin",
+                "plain_language": "A protein that stores iron; low levels can indicate iron deficiency."
+              },
+              {
+                "term": "Iron",
+                "plain_language": "A mineral the body uses to make hemoglobin, which carries oxygen in the blood."
+              },
+              {
+                "term": "Iron Binding Capacity (TIBC)",
+                "plain_language": "A measure of how much iron the blood can carry."
+              },
+              {
+                "term": "Iron Saturation",
+                "plain_language": "The percentage of iron in the blood that is attached to transferrin."
+              },
+              {
+                "term": "Magnesium",
+                "plain_language": "A mineral important for muscle and nerve function."
+              },
+              {
+                "term": "Zinc, Plasma",
+                "plain_language": "A test that measures the amount of zinc in the blood."
+              },
+              {
+                "term": "Vitamin B6 (Pyridoxal 5-P)",
+                "plain_language": "A vitamin that helps the body break down proteins and make neurotransmitters."
+              },
+              {
+                "term": "Flag L",
+                "plain_language": "Indicates the test result is below the normal reference range."
+              }
+            ],
+            "diet": [
+              "Foods rich in vitamin D such as fortified milk, fatty fish, and sunlight exposure.",
+              "Foods high in zinc like lean meats, beans, nuts, and whole grains.",
+              "General nutrition and balanced meals to support overall vitamin and mineral levels."
+            ],
+            "questions_for_doctor": [
+              "What are the recommended next steps for addressing the low vitamin D level?",
+              "Should I consider vitamin D supplementation or increased sun exposure?",
+              "What dietary changes or supplements might help improve my zinc level?",
+              "Do I need any additional tests, such as methylmalonic acid, to clarify the vitamin B12 status?",
+              "How might these low levels be contributing to my fatigue, and what follow\u2011up labs are advised?"
+            ],
+            "medications": []
+          }
+        },
+        {
+          "latency_s": 5.695,
+          "input_tokens": 1047,
+          "output_tokens": 1432,
+          "reasoning_tokens": 737,
+          "billed_input_tokens": 846,
+          "billed_output_tokens": 1428,
+          "finish_reason": "COMPLETE",
+          "valid": true,
+          "output": {
+            "summary": "The Vitamin and Nutritional Panel tested several vitamins and minerals. Vitamin D was low at 17.2 ng/mL (reference 30.0-100.0). Zinc was low at 62 \u00b5g/dL (reference 70-120). All other results were within their printed reference ranges.",
+            "glossary": [
+              {
+                "term": "Vitamin D, 25-Hydroxy",
+                "plain_language": "A blood test measuring the active form of vitamin D that helps the body absorb calcium."
+              },
+              {
+                "term": "Vitamin B12",
+                "plain_language": "A vitamin important for nerve function and the production of red blood cells."
+              },
+              {
+                "term": "Folate (Folic Acid), Serum",
+                "plain_language": "A B\u2011vitamin needed for making DNA and preventing certain birth defects."
+              },
+              {
+                "term": "Ferritin",
+                "plain_language": "A protein that stores iron in the body."
+              },
+              {
+                "term": "Iron",
+                "plain_language": "A mineral the body uses to carry oxygen in the blood."
+              },
+              {
+                "term": "Iron Binding Capacity (TIBC)",
+                "plain_language": "A measure of how much iron the blood can carry."
+              },
+              {
+                "term": "Iron Saturation (calc)",
+                "plain_language": "The percentage of iron in the blood relative to the total iron\u2011carrying capacity."
+              },
+              {
+                "term": "Magnesium",
+                "plain_language": "A mineral involved in muscle, nerve, and heart function."
+              },
+              {
+                "term": "Zinc, Plasma",
+                "plain_language": "A test measuring zinc, a mineral important for immune function and wound healing."
+              },
+              {
+                "term": "Vitamin B6 (Pyridoxal 5-P)",
+                "plain_language": "A B\u2011vitamin that helps the body process proteins and sugars."
+              },
+              {
+                "term": "L flag",
+                "plain_language": "Indicates a low result, below the laboratory\u2019s reference range."
+              },
+              {
+                "term": "Hemolysis",
+                "plain_language": "The breakdown of red blood cells, which can affect lab test accuracy."
+              },
+              {
+                "term": "Non\u2011trace\u2011metal\u2011free tubes",
+                "plain_language": "Test tubes that may contain small amounts of metals, potentially altering zinc results."
+              },
+              {
+                "term": "Methylmalonic acid (MMA)",
+                "plain_language": "A laboratory test sometimes used to confirm vitamin B12 deficiency."
+              }
+            ],
+            "diet": [
+              "Foods rich in vitamin D such as fortified milk, fatty fish, or sunlight exposure.",
+              "Sources of zinc including lean meats, beans, nuts, and whole grains.",
+              "General nutrition patterns that support adequate vitamin and mineral intake."
+            ],
+            "questions_for_doctor": [
+              "What steps should I take to raise my low vitamin D level?",
+              "Do I need any additional tests, such as calcium or parathyroid hormone, to evaluate the vitamin D deficiency?",
+              "Which foods or supplements could help increase my zinc level?",
+              "Should my borderline vitamin B12 result be investigated further with a methylmalonic acid test?"
+            ],
+            "medications": []
+          }
+        },
+        {
+          "latency_s": 6.204,
+          "input_tokens": 1047,
+          "output_tokens": 1297,
+          "reasoning_tokens": 517,
+          "billed_input_tokens": 846,
+          "billed_output_tokens": 1293,
+          "finish_reason": "COMPLETE",
+          "valid": true,
+          "output": {
+            "summary": "The lab tested a vitamin and nutrition panel. Vitamin D (25-Hydroxy) was 17.2 ng/mL, which is low compared to the reference range of 30.0-100.0 ng/mL. Zinc in plasma was 62 \u00b5g/dL, also low compared to the reference range of 70-120 \u00b5g/dL. All other measured values, including Vitamin B12, folate, ferritin, iron, iron binding capacity, iron saturation, magnesium, and Vitamin B6, were within their printed reference ranges.",
+            "glossary": [
+              {
+                "term": "Vitamin D, 25-Hydroxy",
+                "plain_language": "A blood test that measures the amount of vitamin D stored in the body."
+              },
+              {
+                "term": "Vitamin B12",
+                "plain_language": "A vitamin important for nerve function and the production of red blood cells."
+              },
+              {
+                "term": "Folate (Folic Acid), Serum",
+                "plain_language": "A vitamin needed for making new cells and DNA."
+              },
+              {
+                "term": "Ferritin",
+                "plain_language": "A protein that stores iron in the body."
+              },
+              {
+                "term": "Iron",
+                "plain_language": "A mineral that carries oxygen in the blood."
+              },
+              {
+                "term": "Iron Binding Capacity (TIBC)",
+                "plain_language": "A measure of how much iron the blood can carry."
+              },
+              {
+                "term": "Iron Saturation (calc)",
+                "plain_language": "The percentage of iron in the blood relative to the amount it can carry."
+              },
+              {
+                "term": "Magnesium",
+                "plain_language": "A mineral involved in muscle and nerve function."
+              },
+              {
+                "term": "Zinc, Plasma",
+                "plain_language": "A mineral important for immune function and wound healing."
+              },
+              {
+                "term": "Vitamin B6 (Pyridoxal 5-P)",
+                "plain_language": "A vitamin that helps the body use protein and make neurotransmitters."
+              },
+              {
+                "term": "L flag",
+                "plain_language": "Indicates a result is below the reference range (low)."
+              },
+              {
+                "term": "Borderline",
+                "plain_language": "A result that is near the edge of the normal range."
+              },
+              {
+                "term": "Hemolysis",
+                "plain_language": "Breakdown of red blood cells that can affect lab test accuracy."
+              },
+              {
+                "term": "Trace-metal free",
+                "plain_language": "A type of tube that prevents metals like zinc from contaminating the sample."
+              },
+              {
+                "term": "Methylmalonic acid (MMA)",
+                "plain_language": "A test sometimes used to confirm low Vitamin B12 when levels are borderline."
+              }
+            ],
+            "diet": [
+              "Foods rich in vitamin D such as fortified milk, fatty fish, and safe sun exposure.",
+              "Sources of zinc including lean meats, beans, nuts, and whole grains.",
+              "General nutrition habits that support overall vitamin and mineral balance."
+            ],
+            "questions_for_doctor": [
+              "What does my low Vitamin D level mean for my health, and what steps can I take to improve it?",
+              "Should I have additional testing, such as a repeat Vitamin D level or a methylmalonic acid test for B12?",
+              "What dietary changes or habits are recommended to raise my zinc level?",
+              "Given that my Vitamin B12 is in the borderline range, do you recommend further evaluation?",
+              "Would you like me to repeat any of these labs after making dietary changes?"
+            ],
+            "medications": []
+          }
+        }
+      ]
+    },
+    {
+      "report": "08_mixed_abnormal.txt",
+      "chars": 3043,
+      "median_latency_s": 8.721,
+      "median_input_tokens": 1347,
+      "median_output_tokens": 2239,
+      "median_reasoning_tokens": 1024,
+      "validity_rate": 1.0,
+      "runs": [
+        {
+          "latency_s": 10.539,
+          "input_tokens": 1347,
+          "output_tokens": 2075,
+          "reasoning_tokens": 1024,
+          "billed_input_tokens": 1146,
+          "billed_output_tokens": 2071,
+          "finish_reason": "COMPLETE",
+          "valid": true,
+          "output": {
+            "summary": "The lab tested a basic metabolic panel, a cardiac marker (BNP), and a complete blood count. Low results flagged are sodium 131 mmol/L, calcium 8.5 mg/dL, magnesium 1.5 mg/dL, eGFR 33 mL/min/1.73m2, RBC 3.61 10*6/uL, hemoglobin 10.2 g/dL, hematocrit 31.5%, and platelets 132 10*3/uL. High results flagged are potassium 5.4 mmol/L, BUN 34 mg/dL, creatinine 1.62 mg/dL, glucose 142 mg/dL, BNP 412 pg/mL, and WBC 11.8 10*3/uL; other tests like chloride, carbon dioxide, and MCV are within normal ranges.",
+            "glossary": [
+              {
+                "term": "Sodium",
+                "plain_language": "A mineral in blood that helps maintain fluid balance."
+              },
+              {
+                "term": "Potassium",
+                "plain_language": "A mineral important for heart and muscle function."
+              },
+              {
+                "term": "Chloride",
+                "plain_language": "A salt that helps keep the body's acid\u2011base balance."
+              },
+              {
+                "term": "Carbon Dioxide, Total",
+                "plain_language": "A waste product from metabolism measured in the blood."
+              },
+              {
+                "term": "BUN",
+                "plain_language": "Blood Urea Nitrogen, a test that shows how well the kidneys are working."
+              },
+              {
+                "term": "Creatinine",
+                "plain_language": "A waste product from muscle breakdown used to assess kidney function."
+              },
+              {
+                "term": "eGFR",
+                "plain_language": "Estimated Glomerular Filtration Rate, a number that estimates kidney function."
+              },
+              {
+                "term": "Glucose",
+                "plain_language": "Sugar in the blood used for energy."
+              },
+              {
+                "term": "Calcium",
+                "plain_language": "A mineral important for bones and muscle function."
+              },
+              {
+                "term": "Magnesium",
+                "plain_language": "A mineral needed for many body processes."
+              },
+              {
+                "term": "BNP (B-type Natriuretic Peptide)",
+                "plain_language": "A hormone that can indicate heart stress or failure."
+              },
+              {
+                "term": "WBC (White Blood Cell)",
+                "plain_language": "A type of blood cell that fights infection."
+              },
+              {
+                "term": "RBC (Red Blood Cell)",
+                "plain_language": "A blood cell that carries oxygen."
+              },
+              {
+                "term": "Hemoglobin",
+                "plain_language": "The protein in red blood cells that carries oxygen."
+              },
+              {
+                "term": "Hematocrit",
+                "plain_language": "The percentage of red blood cells in the blood."
+              },
+              {
+                "term": "MCV (Mean Corpuscular Volume)",
+                "plain_language": "The average size of red blood cells, used to help diagnose anemia."
+              },
+              {
+                "term": "Platelets",
+                "plain_language": "Blood cells that help the blood clot and stop bleeding."
+              },
+              {
+                "term": "Lisinopril",
+                "plain_language": "A medication used to lower blood pressure and treat heart conditions."
+              },
+              {
+                "term": "Furosemide",
+                "plain_language": "A medication that helps remove excess fluid from the body."
+              },
+              {
+                "term": "Metformin HCl",
+                "plain_language": "A medication used to control blood sugar in diabetes."
+              },
+              {
+                "term": "Potassium Chloride ER",
+                "plain_language": "A potassium supplement taken as a slow\u2011release tablet."
+              },
+              {
+                "term": "Aspirin",
+                "plain_language": "A medication that thins the blood and can reduce heart attack risk."
+              },
+              {
+                "term": "CKD\u2011EPI",
+                "plain_language": "A formula used to calculate kidney function based on blood and urine tests."
+              },
+              {
+                "term": "Hemolysis",
+                "plain_language": "The breakdown of red blood cells, which can affect lab results."
+              }
+            ],
+            "diet": [
+              "Discuss sodium\u2011rich foods and reading food labels to help lower blood sodium levels.",
+              "Talk with the clinician about potassium\u2011rich foods since potassium is high and you also take a potassium supplement.",
+              "Consider fiber\u2011rich fruits, vegetables, and whole grains that support blood sugar control and kidney health.",
+              "Ask whether alcohol or caffeine intake should be limited given heart failure and kidney disease diagnoses.",
+              "Discuss hydration strategies, especially with heart failure and kidney disease, to balance fluid needs."
+            ],
+            "questions_for_doctor": [
+              "Why is my sodium level low at 131 mmol/L and what foods or habits should I avoid or increase?",
+              "My potassium is high at 5.4 mmol/L even though I take a potassium supplement; should I adjust my diet or the supplement?",
+              "Given my eGFR of 33 mL/min/1.73m2, what changes in my diet or fluid intake are recommended for my kidney health?",
+              "How do my glucose and hemoglobin A1c results relate to my diabetes management plan?",
+              "Should I be concerned about the mildly elevated BNP of 412 pg/mL, and does it require any change in my heart failure treatment?"
+            ],
+            "medications": [
+              {
+                "name": "Lisinopril 20 MG TABLET",
+                "note": "Listed in CURRENT MEDICATIONS section as taken daily."
+              },
+              {
+                "name": "Furosemide 40 MG TABLET",
+                "note": "Listed in CURRENT MEDICATIONS section as taken every morning."
+              },
+              {
+                "name": "Metformin HCL 1000 MG TABLET",
+                "note": "Listed in CURRENT MEDICATIONS section as taken twice daily with meals."
+              },
+              {
+                "name": "Potassium Chloride ER 20 MEQ TABLET",
+                "note": "Listed in CURRENT MEDICATIONS section as taken daily."
+              },
+              {
+                "name": "Aspirin 81 MG TABLET, DELAYED RELEASE",
+                "note": "Listed in CURRENT MEDICATIONS section as taken daily."
+              }
+            ]
+          }
+        },
+        {
+          "latency_s": 8.168,
+          "input_tokens": 1347,
+          "output_tokens": 2239,
+          "reasoning_tokens": 1024,
+          "billed_input_tokens": 1146,
+          "billed_output_tokens": 2235,
+          "finish_reason": "COMPLETE",
+          "valid": true,
+          "output": {
+            "summary": "The lab tested a basic metabolic panel, cardiac marker BNP, and a complete blood count. Results outside the printed reference ranges are: low sodium 131 mmol/L, high potassium 5.4 mmol/L, high BUN 34 mg/dL, high creatinine 1.62 mg/dL, low eGFR 33 mL/min/1.73m2, high glucose 142 mg/dL, low calcium 8.5 mg/dL, low magnesium 1.5 mg/dL, high BNP 412 pg/mL, high WBC 11.8 \u00d710\u00b3/uL, low RBC 3.61 \u00d710\u2076/uL, low hemoglobin 10.2 g/dL, low hematocrit 31.5 %, and low platelets 132 \u00d710\u00b3/uL. Chloride, carbon dioxide, MCV, and other values are within normal limits. The report was received on 05/02/2026 and sent to the ordering provider.",
+            "glossary": [
+              {
+                "term": "Sodium",
+                "plain_language": "A mineral in blood that helps maintain fluid balance and nerve function."
+              },
+              {
+                "term": "Potassium",
+                "plain_language": "A mineral important for heart rhythm, muscle contraction, and nerve signals."
+              },
+              {
+                "term": "BUN",
+                "plain_language": "Blood urea nitrogen, a waste product from protein breakdown that reflects kidney function."
+              },
+              {
+                "term": "Creatinine",
+                "plain_language": "A waste product from muscle metabolism used to assess kidney function."
+              },
+              {
+                "term": "eGFR",
+                "plain_language": "Estimated glomerular filtration rate, a number that estimates how well the kidneys are filtering waste."
+              },
+              {
+                "term": "Glucose",
+                "plain_language": "A type of sugar in the blood that the body uses for energy."
+              },
+              {
+                "term": "Calcium",
+                "plain_language": "A mineral essential for bone health, muscle function, and nerve transmission."
+              },
+              {
+                "term": "Magnesium",
+                "plain_language": "A mineral involved in muscle and nerve function, heart rhythm, and bone health."
+              },
+              {
+                "term": "BNP",
+                "plain_language": "B-type natriuretic peptide, a hormone released by the heart when it is under stress."
+              },
+              {
+                "term": "WBC",
+                "plain_language": "White blood cells, part of the immune system that fight infection."
+              },
+              {
+                "term": "RBC",
+                "plain_language": "Red blood cells, which carry oxygen throughout the body."
+              },
+              {
+                "term": "Hemoglobin",
+                "plain_language": "The protein in red blood cells that carries oxygen."
+              },
+              {
+                "term": "Hematocrit",
+                "plain_language": "The percentage of red blood cells in the blood."
+              },
+              {
+                "term": "Platelets",
+                "plain_language": "Small cell fragments that help blood clot and stop bleeding."
+              },
+              {
+                "term": "Lisinopril",
+                "plain_language": "A medication used to lower blood pressure and treat heart failure."
+              },
+              {
+                "term": "Furosemide",
+                "plain_language": "A diuretic medication that helps remove excess fluid from the body."
+              },
+              {
+                "term": "Metformin",
+                "plain_language": "A medication used to control blood sugar in type 2 diabetes."
+              },
+              {
+                "term": "Potassium Chloride ER",
+                "plain_language": "A potassium supplement taken as a slow\u2011release tablet."
+              },
+              {
+                "term": "Aspirin",
+                "plain_language": "A medication used to prevent blood clots and reduce inflammation."
+              },
+              {
+                "term": "CKD-EPI",
+                "plain_language": "A formula used to estimate kidney function based on blood creatinine."
+              },
+              {
+                "term": "Hemolysis",
+                "plain_language": "The breakdown of red blood cells, which can affect lab test results."
+              }
+            ],
+            "diet": [
+              "General sodium intake and low\u2011sodium food choices",
+              "Potassium\u2011rich foods such as bananas, oranges, potatoes, and tomatoes",
+              "Protein consumption and its effect on kidney function",
+              "Carbohydrate intake and blood glucose management",
+              "Fluid balance and daily fluid intake recommendations"
+            ],
+            "questions_for_doctor": [
+              "What do my low sodium and high potassium levels mean for my heart failure and kidney disease management?",
+              "Should I adjust my diet to help improve my kidney function and blood electrolyte balance?",
+              "Is my eGFR result consistent with my known chronic kidney disease stage, and what does it suggest for my care plan?",
+              "How do my elevated BNP and blood glucose levels relate to my current heart failure and diabetes treatment?",
+              "Do any of my current medications need to be changed based on these lab results?"
+            ],
+            "medications": [
+              {
+                "name": "Lisinopril 20 MG TABLET",
+                "note": "Listed under CURRENT MEDICATIONS section"
+              },
+              {
+                "name": "Furosemide 40 MG TABLET",
+                "note": "Listed under CURRENT MEDICATIONS section"
+              },
+              {
+                "name": "Metformin HCL 1000 MG TABLET",
+                "note": "Listed under CURRENT MEDICATIONS section"
+              },
+              {
+                "name": "Potassium Chloride ER 20 MEQ TABLET",
+                "note": "Listed under CURRENT MEDICATIONS section"
+              },
+              {
+                "name": "Aspirin 81 MG TABLET, DELAYED RELEASE",
+                "note": "Listed under CURRENT MEDICATIONS section"
+              }
+            ]
+          }
+        },
+        {
+          "latency_s": 8.721,
+          "input_tokens": 1347,
+          "output_tokens": 2383,
+          "reasoning_tokens": 1024,
+          "billed_input_tokens": 1146,
+          "billed_output_tokens": 2379,
+          "finish_reason": "COMPLETE",
+          "valid": true,
+          "output": {
+            "summary": "The lab checked a basic metabolic panel, cardiac marker BNP, and a complete blood count. Many results are flagged outside the reference range, including sodium 131 mmol/L (low), potassium 5.4 mmol/L (high), BUN 34 mg/dL (high), creatinine 1.62 mg/dL (high), eGFR 33 mL/min/1.73m2 (low), glucose 142 mg/dL (high), calcium 8.5 mg/dL (low), magnesium 1.5 mg/dL (low), BNP 412 pg/mL (high), WBC 11.8 \u00d710^3/uL (high), RBC 3.61 \u00d710^6/uL (low), hemoglobin 10.2 g/dL (low), hematocrit 31.5% (low), and platelets 132 \u00d710^3/uL (low). Chloride, carbon dioxide, and MCV are within normal limits.",
+            "glossary": [
+              {
+                "term": "Sodium",
+                "plain_language": "A mineral in blood that helps maintain fluid balance and nerve function."
+              },
+              {
+                "term": "Potassium",
+                "plain_language": "A mineral important for heart rhythm, muscle contraction, and nerve signals."
+              },
+              {
+                "term": "Chloride",
+                "plain_language": "A salt that works with sodium to keep the body's fluid balance stable."
+              },
+              {
+                "term": "Carbon Dioxide, Total",
+                "plain_language": "A waste gas from metabolism that is carried in the blood and exhaled."
+              },
+              {
+                "term": "BUN",
+                "plain_language": "Blood urea nitrogen, a measure of kidney function based on waste product levels."
+              },
+              {
+                "term": "Creatinine",
+                "plain_language": "A waste product from muscle breakdown that helps assess kidney filtration."
+              },
+              {
+                "term": "eGFR",
+                "plain_language": "Estimated glomerular filtration rate, a calculated measure of kidney function."
+              },
+              {
+                "term": "Glucose",
+                "plain_language": "A type of sugar that cells use for energy; high levels may indicate diabetes."
+              },
+              {
+                "term": "Calcium",
+                "plain_language": "A mineral essential for bone health, muscle contraction, and nerve signaling."
+              },
+              {
+                "term": "Magnesium",
+                "plain_language": "A mineral involved in muscle and nerve function, heart rhythm, and bone strength."
+              },
+              {
+                "term": "BNP (B-type Natriuretic Peptide)",
+                "plain_language": "A hormone released by the heart when it is under stress, often used to evaluate heart failure."
+              },
+              {
+                "term": "WBC",
+                "plain_language": "White blood cell, part of the immune system that fights infection."
+              },
+              {
+                "term": "RBC",
+                "plain_language": "Red blood cell, which carries oxygen from the lungs to the body's tissues."
+              },
+              {
+                "term": "Hemoglobin",
+                "plain_language": "The protein in red blood cells that binds oxygen for delivery to tissues."
+              },
+              {
+                "term": "Hematocrit",
+                "plain_language": "The percentage of red blood cells in the blood, indicating anemia or polycythemia."
+              },
+              {
+                "term": "MCV",
+                "plain_language": "Mean corpuscular volume, the average size of red blood cells."
+              },
+              {
+                "term": "Platelets",
+                "plain_language": "Small cell fragments that help blood clot and stop bleeding."
+              },
+              {
+                "term": "Lisinopril",
+                "plain_language": "An ACE inhibitor medication used to lower blood pressure and treat heart conditions."
+              },
+              {
+                "term": "Furosemide",
+                "plain_language": "A diuretic (water pill) that helps remove excess fluid from the body."
+              },
+              {
+                "term": "Metformin HCL",
+                "plain_language": "A medication that helps control blood sugar in people with type 2 diabetes."
+              },
+              {
+                "term": "Potassium Chloride ER",
+                "plain_language": "A potassium supplement taken to maintain normal potassium levels."
+              },
+              {
+                "term": "Aspirin",
+                "plain_language": "A medication used to prevent blood clots and reduce inflammation."
+              },
+              {
+                "term": "CKD-EPI",
+                "plain_language": "A formula used to estimate kidney function, updated to be race\u2011free."
+              },
+              {
+                "term": "Hemolysis",
+                "plain_language": "The breakdown of red blood cells, which can affect certain lab results."
+              }
+            ],
+            "diet": [
+              "Sodium intake and ways to reduce salt in meals",
+              "Potassium-rich foods and balancing high potassium levels",
+              "Protein consumption and its effect on kidney function",
+              "Carbohydrate choices to help manage blood glucose",
+              "Calcium and magnesium sources and their role in heart health"
+            ],
+            "questions_for_doctor": [
+              "What lifestyle changes could help lower my potassium and improve kidney function?",
+              "Should I adjust my diet for sodium, calcium, or magnesium based on these results?",
+              "Do any of my current medications need to be changed or monitored because of these lab findings?",
+              "How often should I have my kidney function and blood counts rechecked?",
+              "What follow\u2011up tests or appointments are recommended given the abnormal BNP level?"
+            ],
+            "medications": [
+              {
+                "name": "LISINOPRIL 20 MG TABLET",
+                "note": "Listed in current medications; no direct link to results in report."
+              },
+              {
+                "name": "FUROSEMIDE 40 MG TABLET",
+                "note": "Listed in current medications; no direct link to results in report."
+              },
+              {
+                "name": "METFORMIN HCL 1000 MG TABLET",
+                "note": "Listed in current medications; no direct link to results in report."
+              },
+              {
+                "name": "POTASSIUM CHLORIDE ER 20 MEQ TABLET",
+                "note": "Listed in current medications; note that potassium level is high."
+              },
+              {
+                "name": "ASPIRIN 81 MG TABLET, DELAYED RELEASE",
+                "note": "Listed in current medications; no direct link to results in report."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

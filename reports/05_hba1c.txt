@@ -1,0 +1,32 @@
+EXAMPLE REGIONAL LABORATORY SERVICES                     FINAL REPORT
+1200 Placeholder Ave, Suite 300   Springfield, TX 75000   CLIA# 00D0000000
+------------------------------------------------------------------------
+PATIENT: JOHNSON, DARIUS K.        DOB: 09/30/1972 (53 Y)     SEX: M
+MRN: 000778821                     ACCESSION: 26-201-1187
+ORDERING PROVIDER: A. PLACEHOLDER, MD     CLINIC: Example Internal Medicine
+SPECIMEN: Whole blood EDTA (A1c); Serum SST (glucose, insulin)
+COLLECTED: 07/20/2026 07:55   FASTING: Yes (11 hrs)   REPORTED: 07/20/2026 14:10
+DX ON ORDER: R73.03 Prediabetes; E66.9 Obesity, unspecified
+------------------------------------------------------------------------
+HEMOGLOBIN A1c PANEL WITH GLUCOSE AND INSULIN
+
+TEST                          RESULT    FLAG   UNITS      REFERENCE RANGE
+Hemoglobin A1c                6.3       H      %          4.8-5.6
+Estimated Average Glucose     134              mg/dL      (calculated)
+Glucose, Fasting              108       H      mg/dL      70-99
+Insulin, Fasting              14.2             uIU/mL     2.6-24.9
+
+LABORATORY INTERPRETIVE NOTES (American Diabetes Association criteria):
+  Hemoglobin A1c    <5.7%      Normal
+                    5.7-6.4%   Increased risk for diabetes ("prediabetes")
+                    >=6.5%     Consistent with diabetes (confirm per guidelines)
+  Fasting glucose   70-99 normal; 100-125 impaired fasting glucose; >=126 diabetes
+  eAG (mg/dL) = 28.7 x A1c - 46.7. A1c reflects average glucose over ~2-3 months.
+  A1c may be unreliable with hemoglobin variants, recent transfusion, or
+  conditions affecting red cell lifespan.
+
+CURRENT MEDICATIONS (per requisition):
+  METFORMIN HCL 500 MG TABLET - 1 tab by mouth twice daily with meals
+------------------------------------------------------------------------
+Reviewed: K. Placeholder, MLS(ASCP)      Lab Director: R. Sampleton, MD
+Flags: H = High   L = Low                                     Page 1 of 1

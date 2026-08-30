@@ -1,0 +1,32 @@
+                     NORTHSTAR CLINICAL LABS (FICTIONAL)
+            4410 Example Blvd | Fort Worth, TX 76100 | CLIA 00D0000002
+------------------------------------------------------------------------
+PATIENT   GARCIA, MARIA L.                     SEX  F      AGE  48
+DOB       11/22/1977                           MRN  NS-2026-00318
+PROVIDER  Dr. J. Placeholder (Family Medicine)  NPI  0000000001
+COLLECTED 03/03/2026 07:30   FASTING: Yes, 12 hours   RECEIVED 03/03/2026 11:15
+REPORTED  03/03/2026 15:52   SPECIMEN  Serum, SST
+------------------------------------------------------------------------
+LIPID PANEL WITH REFLEX
+
+Analyte                       Result    Flag   Units    Reference Range
+Cholesterol, Total            246       H      mg/dL    100-199
+Triglycerides                 188       H      mg/dL    0-149
+HDL Cholesterol               41        L      mg/dL    >45
+VLDL Cholesterol (calc)       38               mg/dL    5-40
+LDL Cholesterol (calc, NIH)   167       H      mg/dL    0-99
+Non-HDL Cholesterol (calc)    205       H      mg/dL    0-129
+Chol/HDL Ratio                6.0       H      ratio    0.0-4.4
+
+Interpretive Comment (laboratory):
+  Total cholesterol  Desirable <200; Borderline high 200-239; High >=240
+  LDL cholesterol    Optimal <100; Near optimal 100-129; Borderline 130-159;
+                     High 160-189; Very high >=190
+  Triglycerides      Normal <150; Borderline 150-199; High 200-499
+  LDL calculated by the NIH (Sampson) equation. Valid for TG <800 mg/dL.
+
+Current Medications (per requisition): ATORVASTATIN 10 MG TABLET, 1 tab daily
+Diagnosis on order: E78.5 Hyperlipidemia, unspecified
+------------------------------------------------------------------------
+Performed at Northstar Clinical Labs, Fort Worth TX. Director: R. Sampleton MD
+Page 1 of 1                                            FINAL REPORT
