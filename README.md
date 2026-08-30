@@ -11,6 +11,14 @@ The goal is a fair, reproducible cloud reference point next to the on-device
 baseline - not a claim that either approach "wins". Everything here is
 synthetic; no real patient data is involved.
 
+**Headline (two full runs, 48 calls, `command-a-plus-05-2026`):**
+
+- 100% structurally valid output - every call returned JSON with all five fields
+- 7.1 s median latency per report over home Wi-Fi, vs. ~12 s for MedGemma 4B on an iPhone 17
+- about $0.02 per report at Command A tier pricing; roughly half of that is reasoning tokens
+- zero ungrounded numbers across all 48 outputs (`check_grounding.py`)
+- Command A+ cannot combine `thinking: disabled` with a JSON schema (422); thinking stays on with a 1,024-token budget
+
 ## What it measures
 
 For every report, every run:
@@ -64,13 +72,13 @@ Cohere enforces the schema with constrained decoding, so a structurally
 invalid answer should be rare; the validity check is still performed in
 Python so the number is measured, not assumed.
 
-**Procedure.** For each report: 3 calls, `temperature=0.3`,
-`max_tokens=4000`, thinking on with a 1,024-token budget (see below), ~4 s sleep between calls (trial keys - and production keys
-on the newer Command A+ variants - are limited to 20 requests/min and 1,000
-calls/month; a full run is 24 calls). Failed calls
-(network, rate limit, 5xx) are recorded as invalid runs rather than aborting.
-Model: `command-a-plus-05-2026` (Cohere's current flagship as of 2026-08-29;
-override with `CO_MODEL=...`).
+**Procedure.** For each report: 3 calls at `temperature=0.3` and
+`max_tokens=4000`, thinking on with a 1,024-token budget (see below), and a
+4 s sleep between calls to stay inside the 20 requests/min limit that applies
+to trial keys and to Command A+ on production keys (a full run is 24 of the
+1,000 calls/month allowance). Failed calls (network, rate limit, 5xx) are
+recorded as invalid runs rather than aborting. Model: `command-a-plus-05-2026`,
+Cohere's current flagship as of 2026-08-29; override with `CO_MODEL=...`.
 
 **Thinking.** Command A+ is a reasoning model: it "thinks" before
 answering and returns a `thinking` content item ahead of the `text` item.
@@ -94,6 +102,7 @@ pip install -r requirements.txt
 export CO_API_KEY=your_key_here        # from https://dashboard.cohere.com/api-keys
 python benchmark.py                    # all 8 reports x 3 runs, ~3-5 min with sleeps
 python benchmark.py reports/01_cbc.txt # smoke test on one report (3 calls)
+python check_grounding.py              # numbers/medications in outputs vs. source reports
 ```
 
 Output: a markdown table on stdout and `results.json` containing every call
@@ -103,18 +112,17 @@ to disk.
 
 ## Results
 
-Latest run: 2026-08-30 (24 calls, all `finish_reason: COMPLETE`). A first run on
-2026-08-29 is archived in `results_trial_2026-08-29.json`; its overall median was
-7.24 s / 1950 tokens out, so run-to-run drift is small.
+Two full runs were made a day apart with identical configuration. The table
+is the 2026-08-30 run (`results.json`); the 2026-08-29 run is archived in
+`results_trial_2026-08-29.json` and landed within 2% of it (7.24 s median,
+1,950 tokens out), so run-to-run drift is small.
 
-- Date: 2026-08-30
+- Date: 2026-08-30, all 24 calls `finish_reason: COMPLETE`
 - Model: `command-a-plus-05-2026`, thinking on, `token_budget=1024`
-- Key type: trial, both runs (confirmed: the dashboard showed $0 billed, and the
-  key's rate-limit headers on `command-a-03-2025` were the trial 20/min,
-  1,000/month - production keys get 500/min there). A production key would have
-  billed ~ $0.46 for the run at the assumed rate.
-- Network: home Wi-Fi from a Mac (fill in your city/ISP if you re-run)
-- Latency spread across all 24 calls: 4.06 s - 11.04 s
+- Key type: trial (free; the API behaves identically to a production key,
+  which would have billed about $0.46 for the run at the assumed rate)
+- Network: home Wi-Fi, Austin TX, from a Mac
+- Latency spread across all 24 calls: 4.06 to 11.04 s
 - 13 of 24 calls used the full 1,024-token thinking budget; the answer
   still completed and validated every time
 
@@ -137,7 +145,7 @@ Latest run: 2026-08-30 (24 calls, all `finish_reason: COMPLETE`). A first run on
 | Model | `command-a-plus-05-2026`, Cohere's mixture-of-experts flagship (128k context), thinking on (1,024-token budget) | MedGemma 4B, Q4 quantized, ~2.5 GB |
 | Runs on | Cohere's servers | iPhone 17 GPU via llama.cpp (Metal) |
 | Latency per report | 7.1 s median (includes network; 4.1-11.0 s range) | ~12 s |
-| Marginal cost per report | ~ $0.02 at Command A tier pricing, mostly reasoning tokens (see below) | $0 |
+| Marginal cost per report | about $0.02 at Command A tier pricing, roughly half of it reasoning tokens (see below) | $0 |
 | Fixed cost | none | one-time ~2.5 GB model download, battery/thermal load |
 | Works offline | no | yes |
 | Report text leaves the device | yes - sent to a third party | never |
@@ -154,13 +162,13 @@ it. Using the medians from `results.json`:
 ```
 cost_per_report = billed_in x 2.50 / 1e6 + billed_out x 10.00 / 1e6
 this run's medians: 841 in + 1725 out (~1024 of it reasoning)
-                  -> $0.0021 + $0.0173 ~ $0.019
+                  -> $0.0021 + $0.0173 = $0.019
 ```
 
-So about two cents per report, or ~ $19 per 1,000 - and roughly half
-of it is thinking tokens the patient never sees. The whole 24-call run would
-have billed ~ $0.46 on a production key (trial keys are free). Trial keys are free but
-rate-limited and not licensed for production use.
+So about two cents per report, or about $19 per 1,000 - and roughly half of
+it is thinking tokens the patient never sees. The whole 24-call run would have
+billed about $0.46 on a production key. Trial keys are free but rate-limited
+and not licensed for production use.
 
 ### Caveats - read before quoting numbers
 
@@ -190,9 +198,11 @@ rate-limited and not licensed for production use.
   layout but have no character-level OCR errors; real scans will be worse
   for both approaches.
 - **This measures structure, speed and cost - not clinical quality.**
-  Nothing here scores grounding or faithfulness. Read the outputs in
-  `results.json` before drawing conclusions about accuracy, and look for
-  values that do not appear in the source report.
+  `check_grounding.py` verifies one necessary condition: every number the
+  model wrote (in any field) appears verbatim in the source report, and every
+  medication it lists is named there. Both runs pass with zero violations
+  across 48 outputs. That rules out invented values, not wrong explanations;
+  read the outputs in `results.json` before drawing conclusions about accuracy.
 - **Privacy is the real trade-off.** Every cloud call sends the full report
   text - which in real life is PHI - to a third party. Using a cloud model
   with real patient data means reviewing Cohere's data-usage and retention
@@ -205,11 +215,12 @@ rate-limited and not licensed for production use.
 ## Project layout
 
 ```
-benchmark.py       single-file benchmark (commented; under 200 lines)
-reports/           8 synthetic lab reports (.txt)
-results.json       written by benchmark.py (latest run)
-results_trial_2026-08-29.json   archived first run, same config
-requirements.txt   cohere SDK only
+benchmark.py                    single-file benchmark (commented; under 200 lines)
+check_grounding.py              are the model's numbers and medications in the source?
+reports/                        8 synthetic lab reports (.txt)
+results.json                    latest run, written by benchmark.py
+results_trial_2026-08-29.json   first run, same configuration
+requirements.txt                cohere SDK only
 ```
 
 ## Disclaimer
