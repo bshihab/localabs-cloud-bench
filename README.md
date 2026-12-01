@@ -1,11 +1,18 @@
 # localabs-cloud-bench
 
-How would [localabs](https://github.com/bshihab/localabs) do if it used a
-cloud model instead of running on the phone? This is a small benchmark of
-**Cohere's Chat API with structured JSON output** on the task localabs performs
-entirely on-device: turning raw, OCR-style lab-report text into five plain-language
-sections for a patient (summary, glossary, diet, questions for the doctor,
-medications).
+[Localabs](https://github.com/bshihab/localabs) is an iPhone app I built that
+turns a photo of a lab report into a plain-language explanation for the
+patient. It runs MedGemma 4B, a 4-billion-parameter medical language model,
+entirely on the phone, so the report never leaves the device. It produces
+five sections: a summary, a glossary of the medical terms, diet topics,
+questions for the doctor, and the medications the report lists.
+
+This repository measures how a cloud model handles the same task. It sends
+8 synthetic lab reports to **Cohere's Command A+ through the Chat API with
+structured JSON output** and records latency, token usage (from which cost
+is estimated), whether each response contains all five sections in the
+required JSON format, and whether every number in the output appears in the
+source report.
 
 The goal is a fair, reproducible cloud reference point next to the on-device
 baseline - not a claim that either approach "wins". Everything here is
@@ -114,8 +121,8 @@ to disk.
 
 Two full runs were made a day apart with identical configuration. The table
 is the 2026-08-30 run (`results.json`); the 2026-08-29 run is archived in
-`results_trial_2026-08-29.json` and landed within 2% of it (7.24 s median,
-1,950 tokens out), so run-to-run drift is small.
+`results_trial_2026-08-29.json` and had a median latency within 2% of it (7.24 s vs 7.11 s) and a
+higher median output (1,950 tokens vs 1,729).
 
 - Date: 2026-08-30, all 24 calls `finish_reason: COMPLETE`
 - Model: `command-a-plus-05-2026`, thinking on, `token_budget=1024`
